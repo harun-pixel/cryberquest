@@ -1,0 +1,37 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+.streamlit/secrets.toml
+data/external/
+data/backups/
+scratch/
+scratch_search.py
+CyberQuest-Deploy.zip
+*.zip
+*.bak
+*.bak_*
+*.pdf
+*.docx
+*.doc
+*.xlsx
+*.pptx
+*.html
+*.db
+
+# Track trained models
+!models/*.joblib
+!data/raw/*.csv
+!data/processed/*.csv
+!data/cases/*
+!data/leaderboard.db
+
+# Track trained models
+!models/*.joblib
+!data/raw/*.csv
+!data/processed/*.csv
+!data/cases/*
+!data/leaderboard.db
