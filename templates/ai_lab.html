@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal Riset AI · Lab Komputer CyberQuest</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <style>
+        :root {
+            --bg-deep: #070c14;
+            --panel-bg: rgba(14, 25, 41, 0.85);
+            --panel-border: rgba(30, 58, 89, 0.8);
+            --accent-cyan: #00e5ff;
+            --accent-glow: rgba(0, 229, 255, 0.25);
+            --danger-glow: rgba(244, 63, 94, 0.3);
+            --success-glow: rgba(16, 185, 129, 0.3);
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 20%, #0d1b2a 0%, #060a12 100%);
+            color: #e2e8f0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .lab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 28px;
+            background: rgba(10, 19, 32, 0.95);
+            border-bottom: 1px solid var(--panel-border);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .lab-title-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .lab-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 229, 255, 0.12);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .lab-title {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #f8fafc;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-back-map {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            border-radius: 8px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-back-map:hover {
+            background: rgba(51, 65, 85, 0.9);
+            border-color: var(--accent-cyan);
+            color: #f8fafc;
+            transform: translateX(-2px);
+        }
+
+        .lab-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px 28px;
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .lab-banner {
+            background: linear-gradient(135deg, rgba(8, 28, 48, 0.85), rgba(13, 40, 68, 0.6));
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 12px;
+            padding: 16px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .lab-banner-text h2 {
+            margin: 0 0 6px 0;
+            font-size: 1.1rem;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lab-banner-text p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            line-height: 1.45;
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .glass-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .card-header-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card-header-line h3 {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .preset-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .preset-chip {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #cbd5e1;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .preset-chip:hover {
+            border-color: var(--accent-cyan);
+            color: #fff;
+            background: rgba(0, 229, 255, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .preset-chip.active {
+            background: rgba(0, 229, 255, 0.2);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .editor-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .terminal-textarea {
+            width: 100%;
+            height: 180px;
+            background: rgba(5, 12, 22, 0.95);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 10px;
+            color: #f1f5f9;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            padding: 14px;
+            resize: vertical;
+            outline: none;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .terminal-textarea:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6), 0 0 12px var(--accent-glow);
+        }
+
+        .editor-status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .btn-bar {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-scan {
+            flex: 1;
+            background: linear-gradient(135deg, #0284c7 0%, #00e5ff 100%);
+            color: #031320;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0, 229, 255, 0.35);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-scan:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(0, 229, 255, 0.55);
+        }
+
+        .btn-scan:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        .btn-scan:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-reset {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #94a3b8;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-reset:hover {
+            color: #fff;
+            background: rgba(51, 65, 85, 0.8);
+        }
+
+        /* Result Panel Styling */
+        .gauge-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 0 16px 0;
+        }
+
+        .gauge-svg {
+            width: 170px;
+            height: 100px;
+            overflow: visible;
+        }
+
+        .gauge-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 16;
+            stroke-linecap: round;
+        }
+
+        .gauge-fill {
+            fill: none;
+            stroke: #38bdf8;
+            stroke-width: 16;
+            stroke-linecap: round;
+            stroke-dasharray: 235;
+            stroke-dashoffset: 235;
+            transition: stroke-dashoffset 0.8s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.4s ease;
+        }
+
+        .risk-score-display {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #fff;
+            margin-top: -30px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .risk-score-display small {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .verdict-badge {
+            margin-top: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .verdict-high {
+            background: rgba(244, 63, 94, 0.2);
+            color: #f43f5e;
+            border: 1px solid rgba(244, 63, 94, 0.4);
+            box-shadow: 0 0 14px var(--danger-glow);
+        }
+
+        .verdict-med {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
+
+        .verdict-safe {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            box-shadow: 0 0 14px var(--success-glow);
+        }
+
+        .signals-box {
+            margin-top: 16px;
+            background: rgba(10, 18, 30, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .signals-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .signal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .signal-tag {
+            font-size: 0.76rem;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 3px 8px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .signal-tag.phish {
+            background: rgba(244, 63, 94, 0.15);
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+
+        .signal-tag.safe {
+            background: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .xai-explanation-card {
+            margin-top: 14px;
+            background: linear-gradient(135deg, rgba(15, 28, 48, 0.9), rgba(11, 20, 36, 0.8));
+            border-left: 3px solid var(--accent-cyan);
+            border-radius: 0 8px 8px 0;
+            padding: 12px 14px;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: #cbd5e1;
+        }
+
+        .xai-explanation-card strong {
+            color: var(--accent-cyan);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* History Table */
+        .history-section {
+            margin-top: 20px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+            margin-top: 8px;
+        }
+
+        .history-table th {
+            text-align: left;
+            padding: 6px 10px;
+            color: #64748b;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .history-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: #94a3b8;
+        }
+
+        .history-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+            color: #e2e8f0;
+        }
+
+        @media (max-width: 960px) {
+            .lab-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="lab-header">
+        <div class="lab-title-area">
+            <span class="lab-badge">🧪 Forensic AI Lab</span>
+            <h1 class="lab-title">Terminal Riset & Eksplorasi Model AI</h1>
+        </div>
+        <div>
+            <a href="{{ url_for('school_map') }}" class="btn-back-map">
+                <span>←</span>
+                <span>Kembali ke Peta Sekolah</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="lab-container">
+
+        <section class="lab-banner">
+            <div class="lab-banner-text">
+                <h2>🖥️ Sandbox Forensik Teks & Machine Learning</h2>
+                <p>Eksplorasi cara kerja model <strong>Scikit-Learn (TF-IDF + Logistic Regression)</strong> dalam membaca pola teks phishing secara transparan. Uji contoh teks nyata atau lakukan eksperimen perubahan kata untuk melihat fluktuasi probabilitas risiko.</p>
+            </div>
+            <div style="text-align: right; font-size: 0.8rem; color: #64748b;">
+                Operator: <strong style="color: #38bdf8;">{{ student_name }}</strong><br>
+                Skor Penyelidikan: <strong style="color: #34d399;">{{ score }} Poin</strong>
+            </div>
+        </section>
+
+        <div class="lab-grid">
+
+            <!-- Left Panel: Input & Preset Workspace -->
+            <section class="glass-card" aria-labelledby="headingWorkbench">
+                <div class="card-header-line">
+                    <h3 id="headingWorkbench"><span>📝</span> WORKBENCH PENGUJIAN TEKS</h3>
+                    <span id="presetHintBadge" style="font-size: 0.74rem; color: #38bdf8; font-weight: 600;">Pilih Preset atau Ketik Bebas</span>
+                </div>
+
+                <div class="preset-chips" id="presetChips" role="tablist" aria-label="Preset latihan deteksi phishing">
+                    {% for p in presets %}
+                    <button type="button" class="preset-chip" 
+                            data-preset-id="{{ p.id }}"
+                            data-text="{{ p.text }}"
+                            data-tips="{{ p.tips }}"
+                            data-category="{{ p.category }}"
+                            onclick="selectPreset(this)">
+                        {{ p.title }}
+                    </button>
+                    {% endfor %}
+                </div>
+
+                <!-- Multi-Format File / Screenshot / Attachment Upload Dropzone -->
+                <div id="fileDropZone" style="margin-bottom: 12px; padding: 11px 14px; border-radius: 12px; border: 1.5px dashed rgba(56, 189, 248, 0.45); background: rgba(6, 22, 38, 0.72); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; transition: border-color 0.2s, background 0.2s;">
+                    <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+                        <span style="font-size: 1.35rem;">📂</span>
+                        <div style="font-size: 0.77rem; line-height: 1.38; color: #cbd5e1;">
+                            <strong style="color: #38bdf8; display: block;">Upload Bukti File / Screenshot Phishing</strong>
+                            <span>Email (<code>.eml</code>), Dokumen (<code>.docx</code>, <code>.pdf</code>, <code>.txt</code>), Lampiran (<code>.apk</code>, <code>.exe</code>, <code>.zip</code>), atau Screenshot WA/Email (<code>.png</code>, <code>.jpg</code>)</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <input type="file" id="evidenceFileInput" accept=".eml,.txt,.csv,.html,.htm,.docx,.pdf,.png,.jpg,.jpeg,.webp,.apk,.exe,.scr,.bat,.zip" style="display: none;" onchange="handleEvidenceFileUpload(this.files[0])">
+                        <button type="button" id="btnUploadEvidence" onclick="document.getElementById('evidenceFileInput').click()" style="padding: 8px 14px; border-radius: 9px; border: 1px solid #38bdf8; background: linear-gradient(135deg, rgba(2,132,199,0.85), rgba(6,182,212,0.85)); color: #fff; font-size: 0.76rem; font-weight: 800; cursor: pointer; white-space: nowrap;">
+                            📤 Pilih File / Screenshot
+                        </button>
+                    </div>
+                </div>
+
+                <!-- File Forensic Metadata & Anomaly Strip (muncul saat file di-upload) -->
+                <div id="fileForensicCard" style="display: none; margin-bottom: 12px; padding: 10px 13px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.4); background: rgba(4, 16, 28, 0.9); font-size: 0.75rem; color: #e2e8f0;">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px;">
+                        <strong id="fileMetaTitle" style="color: #7dd3fc;">📄 Audit Berkas</strong>
+                        <span id="fileHashBadge" style="font-family: monospace; font-size: 0.69rem; color: #94a3b8; background: rgba(255,255,255,0.06); padding: 2px 7px; border-radius: 6px;">SHA-256: -</span>
+                    </div>
+                    <div id="fileAnomalyList" style="display: flex; flex-direction: column; gap: 3px; color: #fda4af; font-weight: 600;"></div>
+                </div>
+
+                <div class="editor-wrapper">
+                    <textarea id="sampleTextInput" class="terminal-textarea" 
+                              placeholder="Ketik atau tempel teks email, pengumuman, atau pesan yang ingin Anda uji di sini..."></textarea>
+                    <div class="editor-status-bar">
+                        <span id="editorTipText">Tip: Anda bisa mengganti kata kunci tertentu untuk menguji sensitivitas model AI.</span>
+                        <span id="charCountDisplay">0 karakter · 0 kata</span>
+                    </div>
+                </div>
+
+                <div class="btn-bar">
+                    <button type="button" id="btnScan" class="btn-scan" onclick="runAiInference()">
+                        <span aria-hidden="true">⚡</span>
+                        <span>Jalankan Audit Model AI</span>
+                    </button>
+                    <button type="button" class="btn-reset" onclick="resetEditor()">
+                        <span>🔄 Bersihkan</span>
+                    </button>
+                </div>
+
+                <div style="margin-top: 18px; padding: 12px; background: rgba(5, 12, 22, 0.6); border-radius: 8px; border: 1px dashed rgba(56, 189, 248, 0.25);">
+                    <div style="font-size: 0.78rem; font-weight: 700; color: #38bdf8; margin-bottom: 4px;">🔬 IDE EKSPERIMEN SENSITIVITAS (WHAT-IF ANALYSIS):</div>
+                    <div style="font-size: 0.76rem; color: #94a3b8; line-height: 1.45;">
+                        Coba gunakan preset <em>Phishing Akun LMS</em>, catat skornya. Kemudian ganti kata <code>30 menit</code> menjadi <code>minggu depan</code>, dan ganti <code>.invalid</code> menjadi <code>.sch.id</code>. Klik audit lagi dan perhatikan bagaimana probabilitas risiko model menurun!
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: XAI Diagnosis & Feature Visualizer -->
+            <section class="glass-card" aria-labelledby="headingDiagnosis">
+                <div class="card-header-line">
+                    <h3 id="headingDiagnosis"><span>📊</span> DIAGNOSIS FORENSIK MODEL AI</h3>
+                    <span id="modelEngineBadge" style="font-size: 0.72rem; color: #94a3b8;">Scikit-Learn TF-IDF</span>
+                </div>
+
+                <div class="gauge-section">
+                    <svg class="gauge-svg" viewBox="0 0 170 100">
+                        <path class="gauge-bg" d="M 20 85 A 65 65 0 0 1 150 85"></path>
+                        <path id="gaugeFill" class="gauge-fill" d="M 20 85 A 65 65 0 0 1 150 85"></path>
+                    </svg>
+                    <div class="risk-score-display" id="riskScoreVal">
+                        0.0<small>%</small>
+                    </div>
+                    <div id="verdictBadge" class="verdict-badge verdict-safe">
+                        <span>✓</span>
+                        <span id="verdictText">Menunggu Analisis</span>
+                    </div>
+                </div>
+
+                <div class="signals-box">
+                    <div class="signals-title">🔍 Sinyal Fitur Kata Kunci (Feature Weights):</div>
+                    <div class="signal-tags" id="signalTagsContainer">
+                        <span style="font-size: 0.76rem; color: #64748b;">Belum ada teks yang dianalisis. Tekan tombol 'Jalankan Audit Model AI'.</span>
+                    </div>
+                </div>
+
+                <div class="xai-explanation-card" id="xaiExplanationBox">
+                    <strong>Explainable AI (XAI) Insight:</strong>
+                    <span id="xaiExplanationText">Sistem akan menjelaskan kata-kata mana yang paling memicu kecurigaan model dan mengapa teks tersebut dikategorikan sebagai ancaman atau sah.</span>
+                </div>
+
+                <!-- Session Run History -->
+                <div class="history-section">
+                    <div style="font-size: 0.78rem; font-weight: 700; color: #64748b; text-transform: uppercase;">Riwayat Pengujian Sesi Ini:</div>
+                    <table class="history-table" id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>Waktu</th>
+                                <th>Sampel Teks</th>
+                                <th>Skor Risiko</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr>
+                                <td colspan="4" style="text-align: center; color: #475569; font-style: italic;">Belum ada pengujian yang dijalankan.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script>
+        const PRESETS = {{ presets|tojson }};
+        const sampleInput = document.getElementById('sampleTextInput');
+        const charCountDisplay = document.getElementById('charCountDisplay');
+        const btnScan = document.getElementById('btnScan');
+        const gaugeFill = document.getElementById('gaugeFill');
+        const riskScoreVal = document.getElementById('riskScoreVal');
+        const verdictBadge = document.getElementById('verdictBadge');
+        const verdictText = document.getElementById('verdictText');
+        const signalTagsContainer = document.getElementById('signalTagsContainer');
+        const xaiExplanationText = document.getElementById('xaiExplanationText');
+        const historyTableBody = document.getElementById('historyTableBody');
+        const editorTipText = document.getElementById('editorTipText');
+
+        let historyRuns = [];
+
+        function updateCharCount() {
+            const val = sampleInput.value || '';
+            const chars = val.length;
+            const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+            charCountDisplay.textContent = `${chars} karakter · ${words} kata`;
+        }
+
+        sampleInput.addEventListener('input', updateCharCount);
+
+        function selectPreset(btn) {
+            document.querySelectorAll('.preset-chip').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const text = btn.dataset.text || '';
+            const tips = btn.dataset.tips || '';
+            sampleInput.value = text;
+            updateCharCount();
+
+            if (tips) {
+                editorTipText.textContent = `Fokus Bukti: ${tips}`;
+            }
+
+            // Auto trigger inference for immediate educational feedback
+            runAiInference();
+        }
+
+        function resetEditor() {
+            document.querySelectorAll('.preset-chip').forEach(b => b.classList.remove('active'));
+            sampleInput.value = '';
+            updateCharCount();
+            const fCard = document.getElementById('fileForensicCard');
+            if (fCard) fCard.style.display = 'none';
+            const fInput = document.getElementById('evidenceFileInput');
+            if (fInput) fInput.value = '';
+            editorTipText.textContent = 'Tip: Anda bisa mengganti kata kunci tertentu untuk menguji sensitivitas model AI.';
+            setGauge(0, 'Cenderung Aman / Sah');
+            signalTagsContainer.innerHTML = '<span style="font-size: 0.76rem; color: #64748b;">Belum ada teks yang dianalisis. Tekan tombol \'Jalankan Audit Model AI\'.</span>';
+            xaiExplanationText.textContent = 'Sistem akan menjelaskan kata-kata mana yang paling memicu kecurigaan model dan mengapa teks tersebut dikategorikan sebagai ancaman atau sah.';
+        }
+
+        function renderInferenceOutput(data, sourcePreview) {
+            const score = Number(data.risk_score || 0);
+            const label = data.prediction_label || 'Hasil Inferensi';
+            const signals = data.detected_signals || {};
+            const explanation = data.xai_explanation || data.disclaimer || '';
+
+            setGauge(score, label);
+
+            const phishSigs = signals.phishing_signals || [];
+            const safeSigs = signals.legitimate_signals || [];
+
+            signalTagsContainer.innerHTML = '';
+            if (phishSigs.length === 0 && safeSigs.length === 0) {
+                signalTagsContainer.innerHTML = '<span style="font-size: 0.76rem; color: #94a3b8;">Tidak ditemukan kata kunci ekstrem; probabilitas dihitung dari frekuensi leksikal umum.</span>';
+            } else {
+                phishSigs.forEach(sig => {
+                    const tag = document.createElement('span');
+                    tag.className = 'signal-tag phish';
+                    tag.innerHTML = `⚠️ +ancaman: <strong>${sig}</strong>`;
+                    signalTagsContainer.appendChild(tag);
+                });
+                safeSigs.forEach(sig => {
+                    const tag = document.createElement('span');
+                    tag.className = 'signal-tag safe';
+                    tag.innerHTML = `✓ -netral/sah: <strong>${sig}</strong>`;
+                    signalTagsContainer.appendChild(tag);
+                });
+            }
+
+            xaiExplanationText.textContent = explanation;
+            recordHistory(sourcePreview || sampleInput.value || 'Bukti File', score, label);
+        }
+
+        let _tesseractPromise = null;
+        function loadTesseractOnDemand() {
+            if (window.Tesseract) return Promise.resolve(window.Tesseract);
+            if (_tesseractPromise) return _tesseractPromise;
+            _tesseractPromise = new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+                s.onload = () => resolve(window.Tesseract);
+                s.onerror = () => reject(new Error('Gagal memuat modul OCR'));
+                document.head.appendChild(s);
+            });
+            return _tesseractPromise;
+        }
+
+        async function handleEvidenceFileUpload(file) {
+            if (!file) return;
+            const uploadBtn = document.getElementById('btnUploadEvidence');
+            const fCard = document.getElementById('fileForensicCard');
+            const fTitle = document.getElementById('fileMetaTitle');
+            const fHash = document.getElementById('fileHashBadge');
+            const fAnom = document.getElementById('fileAnomalyList');
+
+            document.querySelectorAll('.preset-chip').forEach(b => b.classList.remove('active'));
+            uploadBtn.disabled = true;
+            btnScan.disabled = true;
+
+            try {
+                let ocrText = '';
+                const isImage = /\.(png|jpe?g|webp|bmp|gif)$/i.test(file.name) || (file.type && file.type.startsWith('image/'));
+                if (isImage) {
+                    uploadBtn.textContent = '🔍 Membaca Teks Gambar (OCR)...';
+                    editorTipText.textContent = 'Sedang mengekstrak teks dari screenshot gambar dengan OCR...';
+                    try {
+                        const TesseractLib = await loadTesseractOnDemand();
+                        const resOcr = await TesseractLib.recognize(file, 'ind+eng');
+                        ocrText = (resOcr && resOcr.data && resOcr.data.text) ? resOcr.data.text.trim() : '';
+                    } catch (_ocrErr) {
+                        console.warn('Fallback OCR:', _ocrErr);
+                    }
+                }
+
+                uploadBtn.textContent = '⏳ Menganalisis Bukti...';
+                const formData = new FormData();
+                formData.append('file', file);
+                if (ocrText) formData.append('ocr_text', ocrText);
+
+                const res = await fetch('/api/ai-lab/upload-analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.error || `HTTP ${res.status}`);
+                }
+
+                if (data.extracted_text) {
+                    sampleInput.value = data.extracted_text;
+                    updateCharCount();
+                }
+
+                if (fCard) {
+                    fCard.style.display = 'block';
+                    fTitle.textContent = `📄 ${data.filename} · ${data.file_category} (${data.file_size_kb} KB)`;
+                    fHash.textContent = `SHA-256: ${data.sha256 || '-'}`;
+                    fAnom.innerHTML = '';
+                    const anomalies = data.file_anomalies || [];
+                    if (anomalies.length > 0) {
+                        anomalies.forEach(a => {
+                            const div = document.createElement('div');
+                            div.textContent = `🚨 ${a}`;
+                            fAnom.appendChild(div);
+                        });
+                    } else {
+                        const div = document.createElement('div');
+                        div.style.color = '#6ee7b7';
+                        div.textContent = '✓ Struktur berkas bersih (tidak ditemukan ekstensi ganda, makro berbahaya, atau header spoofing).';
+                        fAnom.appendChild(div);
+                    }
+                }
+
+                editorTipText.textContent = isImage
+                    ? 'Teks hasil OCR screenshot telah diekstrak ke kotak di atas. Anda bisa mengeditnya lalu klik Audit lagi bila perlu.'
+                    : `Isi berkas '${data.filename}' berhasil diekstrak dan dianalisis oleh Hybrid ML Ensemble.`;
+
+                renderInferenceOutput(data, `[File] ${data.filename}`);
+            } catch (err) {
+                alert('Gagal menganalisis file: ' + err.message);
+            } finally {
+                uploadBtn.disabled = false;
+                btnScan.disabled = false;
+                uploadBtn.textContent = '📤 Pilih File / Screenshot';
+            }
+        }
+
+        // Drag & drop support pada dropzone
+        (function bindDropZone() {
+            const dz = document.getElementById('fileDropZone');
+            if (!dz) return;
+            ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => {
+                e.preventDefault();
+                dz.style.borderColor = '#22d3ee';
+                dz.style.background = 'rgba(14, 116, 144, 0.28)';
+            }));
+            ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => {
+                e.preventDefault();
+                dz.style.borderColor = 'rgba(56, 189, 248, 0.45)';
+                dz.style.background = 'rgba(6, 22, 38, 0.72)';
+            }));
+            dz.addEventListener('drop', e => {
+                const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                if (f) handleEvidenceFileUpload(f);
+            });
+        })();
+
+        function setGauge(score, label) {
+            // Arc length for r=65 is ~204
+            const maxOffset = 204;
+            const offset = maxOffset - ((score / 100) * maxOffset);
+            gaugeFill.style.strokeDashoffset = offset;
+
+            riskScoreVal.innerHTML = `${score.toFixed(1)}<small>%</small>`;
+
+            verdictBadge.className = 'verdict-badge';
+            if (score >= 70) {
+                verdictBadge.classList.add('verdict-high');
+                gaugeFill.style.stroke = '#f43f5e';
+                verdictBadge.innerHTML = `<span>🚨</span> <span>${label || 'Risiko Tinggi (Phishing)'}</span>`;
+            } else if (score >= 40) {
+                verdictBadge.classList.add('verdict-med');
+                gaugeFill.style.stroke = '#f59e0b';
+                verdictBadge.innerHTML = `<span>⚠️</span> <span>${label || 'Kecurigaan Sedang'}</span>`;
+            } else {
+                verdictBadge.classList.add('verdict-safe');
+                gaugeFill.style.stroke = '#10b981';
+                verdictBadge.innerHTML = `<span>✓</span> <span>${label || 'Cenderung Aman / Sah'}</span>`;
+            }
+        }
+
+        async function runAiInference() {
+            const text = (sampleInput.value || '').trim();
+            if (!text) {
+                alert('Silakan ketik atau pilih contoh teks terlebih dahulu.');
+                sampleInput.focus();
+                return;
+            }
+
+            btnScan.disabled = true;
+            btnScan.innerHTML = '<span>⏳</span> <span>Menganalisis Bobot Fitur…</span>';
+
+            try {
+                const res = await fetch('/api/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: text })
+                });
+
+                if (!res.ok) {
+                    throw new Error(`HTTP error ${res.status}`);
+                }
+
+                const data = await res.json();
+                renderInferenceOutput(data, text);
+
+            } catch (err) {
+                console.error('Inference error:', err);
+                alert('Gagal menghubungi model AI: ' + err.message);
+            } finally {
+                btnScan.disabled = false;
+                btnScan.innerHTML = '<span aria-hidden="true">⚡</span> <span>Jalankan Audit Model AI</span>';
+            }
+        }
+
+        function recordHistory(text, score, label) {
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+            const preview = text.length > 40 ? text.substring(0, 38) + '…' : text;
+
+            historyRuns.unshift({
+                time: timeStr,
+                preview: preview,
+                score: score.toFixed(1),
+                label: label
+            });
+
+            if (historyRuns.length > 5) {
+                historyRuns.pop();
+            }
+
+            historyTableBody.innerHTML = '';
+            historyRuns.forEach(run => {
+                const tr = document.createElement('tr');
+                const isHigh = Number(run.score) >= 70;
+                const isSafe = Number(run.score) < 40;
+                const color = isHigh ? '#f43f5e' : (isSafe ? '#34d399' : '#fbbf24');
+
+                tr.innerHTML = `
+                    <td style="font-family: monospace;">${run.time}</td>
+                    <td title="${run.preview}">${run.preview}</td>
+                    <td style="font-family: monospace; font-weight: bold; color: ${color};">${run.score}%</td>
+                    <td style="color: ${color}; font-weight: 600;">${run.label}</td>
+                `;
+                historyTableBody.appendChild(tr);
+            });
+        }
+
+        // Initialize gauge to 0
+        setGauge(0, 'Menunggu Analisis');
+        updateCharCount();
+    </script>
+</body>
+</html>
+

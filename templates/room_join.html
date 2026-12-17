@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabung Ruang Kompetisi · CyberQuest AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <style>
+        :root {
+            --bg-deep: #070c14;
+            --panel-bg: rgba(14, 25, 41, 0.92);
+            --panel-border: rgba(30, 58, 89, 0.85);
+            --accent-cyan: #00e5ff;
+            --accent-glow: rgba(0, 229, 255, 0.25);
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 20%, #0e1e33 0%, #060a12 100%);
+            color: #e2e8f0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .join-card {
+            width: 100%;
+            max-width: 480px;
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            padding: 32px 28px;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .join-badge {
+            display: inline-block;
+            background: rgba(0, 229, 255, 0.15);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin: 0 auto;
+        }
+
+        .room-title {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: #f8fafc;
+            line-height: 1.3;
+        }
+
+        .room-meta-box {
+            background: rgba(5, 14, 26, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-around;
+            font-size: 0.84rem;
+        }
+
+        .room-meta-item strong {
+            display: block;
+            color: #38bdf8;
+            font-size: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .room-meta-item span {
+            color: #64748b;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(5, 12, 22, 0.95);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 8px;
+            color: #f8fafc;
+            font-size: 1rem;
+            padding: 12px 16px;
+            outline: none;
+            text-align: center;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 14px var(--accent-glow);
+        }
+
+        .btn-join {
+            background: linear-gradient(135deg, #0284c7 0%, #00e5ff 100%);
+            color: #031320;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 18px rgba(0, 229, 255, 0.4);
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-join:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(0, 229, 255, 0.6);
+        }
+
+        .btn-cancel {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .btn-cancel:hover {
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="join-card">
+        {% if error %}
+            <div style="font-size: 2.5rem;">⚠️</div>
+            <h1 class="room-title" style="color: #f43f5e;">Ruang Tidak Ditemukan</h1>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin: 0;">{{ error }}</p>
+            <a href="{{ url_for('multiplayer_hub') }}" class="btn-join" style="text-decoration: none;">
+                <span>← Kembali ke Lobi</span>
+            </a>
+        {% elif room %}
+            <div>
+                <span class="join-badge">Undangan Turnamen Siber</span>
+            </div>
+            
+            <div>
+                <h1 class="room-title">{{ room.room_name }}</h1>
+                <div style="color: #94a3b8; font-size: 0.85rem; margin-top: 4px;">Penyelenggara: <strong>{{ room.host_name }}</strong></div>
+            </div>
+
+            <div class="room-meta-box">
+                <div class="room-meta-item">
+                    <span>Kode Room</span>
+                    <strong>{{ room.room_code }}</strong>
+                </div>
+                <div class="room-meta-item">
+                    <span>Kuota Peserta</span>
+                    <strong>{{ room.participant_count }} / {{ room.max_participants }}</strong>
+                </div>
+                <div class="room-meta-item">
+                    <span>Status</span>
+                    <strong style="color: {% if room.is_full %}#f43f5e{% else %}#34d399{% endif %};">
+                        {% if room.is_full %}PENUH{% else %}TERBUKA{% endif %}
+                    </strong>
+                </div>
+            </div>
+
+            {% if room.is_full %}
+                <p style="color: #f43f5e; font-size: 0.88rem; margin: 0;">Maaf, kuota ruangan ini sudah penuh.</p>
+                <a href="{{ url_for('multiplayer_hub') }}" class="btn-cancel">Kembali ke Lobi</a>
+            {% else %}
+                <div style="text-align: left;">
+                    <label for="playerNameInput" style="display: block; font-size: 0.78rem; font-weight: 700; color: #cbd5e1; text-transform: uppercase; margin-bottom: 6px;">
+                        Tuliskan Nama Kamu untuk Leaderboard:
+                    </label>
+                    <input type="text" id="playerNameInput" class="form-input" value="{{ student_name }}" placeholder="Contoh: Andi Pratama" autofocus>
+                </div>
+
+                <button type="button" id="btnSubmitJoin" class="btn-join" onclick="confirmJoin('{{ room.room_code }}')">
+                    <span>🎮</span>
+                    <span>Masuk ke Arena Permainan</span>
+                </button>
+
+                <a href="{{ url_for('multiplayer_hub') }}" class="btn-cancel">Batal / Pilih Room Lain</a>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    <script>
+        async function confirmJoin(roomCode) {
+            const nameInput = document.getElementById('playerNameInput');
+            const name = (nameInput?.value || '').trim();
+
+            if (!name) {
+                alert('Silakan tuliskan nama kamu terlebih dahulu.');
+                nameInput?.focus();
+                return;
+            }
+
+            const btn = document.getElementById('btnSubmitJoin');
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳</span> <span>Menghubungkan ke Ruangan…</span>';
+
+            try {
+                const res = await fetch('/api/room/join', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        room_code: roomCode,
+                        player_name: name
+                    })
+                });
+
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.error || 'Gagal bergabung');
+                }
+
+                window.location.href = data.redirect;
+            } catch (err) {
+                alert('Gagal bergabung: ' + err.message);
+                btn.disabled = false;
+                btn.innerHTML = '<span>🎮</span> <span>Masuk ke Arena Permainan</span>';
+            }
+        }
+    </script>
+</body>
+</html>
+

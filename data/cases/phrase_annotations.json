@@ -1,0 +1,592 @@
+[
+  {
+    "case_id": "Q01",
+    "annotations": [
+      {
+        "phrase_id": "Q01-P01",
+        "phrase_text": "kirim kata sandi",
+        "evidence_ids": [
+          "E2"
+        ],
+        "category": "sensitive_data",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 86,
+        "end_offset": 102,
+        "required": true
+      },
+      {
+        "phrase_id": "Q01-P02",
+        "phrase_text": "30 menit",
+        "evidence_ids": [
+          "E5"
+        ],
+        "category": "urgency",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 128,
+        "end_offset": 136,
+        "required": true
+      },
+      {
+        "phrase_id": "Q01-P03",
+        "phrase_text": "http://lms-akun-bantuan.invalid/pulihkan",
+        "evidence_ids": [
+          "E3"
+        ],
+        "category": "url",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 139,
+        "end_offset": 179,
+        "required": true
+      },
+      {
+        "phrase_id": "Q01-P04",
+        "phrase_text": "lms-akun-bantuan.invalid",
+        "evidence_ids": [
+          "E1"
+        ],
+        "category": "sender",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 146,
+        "end_offset": 170,
+        "required": true
+      },
+      {
+        "phrase_id": "Q01-P05",
+        "phrase_text": "Halo Andi",
+        "evidence_ids": [
+          "E6"
+        ],
+        "category": "normal",
+        "adjudication_status": "DISTRACTOR",
+        "artifact_field": "message",
+        "start_offset": 0,
+        "end_offset": 9,
+        "required": false
+      },
+      {
+        "phrase_id": "Q01-P06",
+        "phrase_text": "Jangan balas pesan ini",
+        "evidence_ids": [
+          "E5"
+        ],
+        "category": "authority",
+        "adjudication_status": "REVIEW_REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 181,
+        "end_offset": 203,
+        "required": false
+      }
+    ]
+  },
+  {
+    "case_id": "Q02",
+    "annotations": [
+      {
+        "phrase_id": "Q02-P01",
+        "phrase_text": "dienkripsi",
+        "evidence_ids": [
+          "E2",
+          "E4"
+        ],
+        "category": "threat",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 28,
+        "end_offset": 38,
+        "required": true
+      },
+      {
+        "phrase_id": "Q02-P02",
+        "phrase_text": "jalankan sebagai administrator",
+        "evidence_ids": [
+          "E2"
+        ],
+        "category": "sensitive_data",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 65,
+        "end_offset": 95,
+        "required": true
+      },
+      {
+        "phrase_id": "Q02-P03",
+        "phrase_text": "Pembayaran diperlukan",
+        "evidence_ids": [
+          "E2",
+          "E5"
+        ],
+        "category": "threat",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 97,
+        "end_offset": 118,
+        "required": true
+      },
+      {
+        "phrase_id": "Q02-P04",
+        "phrase_text": "http://restore-files.invalid/unlock.exe",
+        "evidence_ids": [
+          "E3"
+        ],
+        "category": "url",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 140,
+        "end_offset": 179,
+        "required": true
+      },
+      {
+        "phrase_id": "Q02-P05",
+        "phrase_text": "Halo Raka",
+        "evidence_ids": [
+          "E6"
+        ],
+        "category": "normal",
+        "adjudication_status": "DISTRACTOR",
+        "artifact_field": "message",
+        "start_offset": 0,
+        "end_offset": 9,
+        "required": false
+      }
+    ]
+  },
+  {
+    "case_id": "Q03",
+    "annotations": [
+      {
+        "phrase_id": "Q03-P01",
+        "phrase_text": "Siapa pun dapat melihat",
+        "evidence_ids": [
+          "E1"
+        ],
+        "category": "permission",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 182,
+        "end_offset": 205,
+        "required": true
+      },
+      {
+        "phrase_id": "Q03-P02",
+        "phrase_text": "perangkat yang tidak dikenal",
+        "evidence_ids": [
+          "E2"
+        ],
+        "category": "device",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 236,
+        "end_offset": 264,
+        "required": true
+      },
+      {
+        "phrase_id": "Q03-P03",
+        "phrase_text": "08.19",
+        "evidence_ids": [
+          "E3"
+        ],
+        "category": "chronology",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 145,
+        "end_offset": 150,
+        "required": true
+      },
+      {
+        "phrase_id": "Q03-P04",
+        "phrase_text": "Hasil_Eksperimen_Kimia_Kelas_XI.pdf",
+        "evidence_ids": [
+          "E6"
+        ],
+        "category": "normal",
+        "adjudication_status": "DISTRACTOR",
+        "artifact_field": "message",
+        "start_offset": 8,
+        "end_offset": 43,
+        "required": false
+      }
+    ]
+  },
+  {
+    "case_id": "Q04",
+    "annotations": [
+      {
+        "phrase_id": "Q04-P01",
+        "phrase_text": "akun administrator",
+        "evidence_ids": [
+          "E2"
+        ],
+        "category": "sensitive_data",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 59,
+        "end_offset": 77,
+        "required": true
+      },
+      {
+        "phrase_id": "Q04-P02",
+        "phrase_text": "agar data anggota tidak dikunci",
+        "evidence_ids": [
+          "E5"
+        ],
+        "category": "urgency",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 78,
+        "end_offset": 109,
+        "required": true
+      },
+      {
+        "phrase_id": "Q04-P03",
+        "phrase_text": "http://library-secure.invalid/sync",
+        "evidence_ids": [
+          "E3"
+        ],
+        "category": "url",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 112,
+        "end_offset": 146,
+        "required": true
+      },
+      {
+        "phrase_id": "Q04-P04",
+        "phrase_text": "Halo Budi",
+        "evidence_ids": [
+          "E6"
+        ],
+        "category": "normal",
+        "adjudication_status": "DISTRACTOR",
+        "artifact_field": "message",
+        "start_offset": 0,
+        "end_offset": 9,
+        "required": false
+      }
+    ]
+  },
+  {
+    "case_id": "Q05",
+    "annotations": [
+      {
+        "phrase_id": "Q05-P01",
+        "phrase_text": "dalam 2 jam",
+        "evidence_ids": [
+          "E5"
+        ],
+        "category": "urgency",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 57,
+        "end_offset": 68,
+        "required": true
+      },
+      {
+        "phrase_id": "Q05-P02",
+        "phrase_text": "Masukkan password",
+        "evidence_ids": [
+          "E2"
+        ],
+        "category": "sensitive_data",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 95,
+        "end_offset": 112,
+        "required": true
+      },
+      {
+        "phrase_id": "Q05-P03",
+        "phrase_text": "http://verifikasi-sekolah.freehost.com",
+        "evidence_ids": [
+          "E3"
+        ],
+        "category": "url",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 130,
+        "end_offset": 168,
+        "required": true
+      },
+      {
+        "phrase_id": "Q05-P04",
+        "phrase_text": "Halo Pak Danu",
+        "evidence_ids": [
+          "E6"
+        ],
+        "category": "normal",
+        "adjudication_status": "DISTRACTOR",
+        "artifact_field": "message",
+        "start_offset": 0,
+        "end_offset": 13,
+        "required": false
+      }
+    ]
+  },
+  {
+    "case_id": "Q06",
+    "annotations": [
+      {
+        "phrase_id": "Q06-P01",
+        "phrase_text": "dibagikan publik",
+        "evidence_ids": [
+          "E1"
+        ],
+        "category": "permission",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 29,
+        "end_offset": 45,
+        "required": true
+      },
+      {
+        "phrase_id": "Q06-P02",
+        "phrase_text": "http://cloud-share-public.invalid/access",
+        "evidence_ids": [
+          "E3"
+        ],
+        "category": "url",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 112,
+        "end_offset": 152,
+        "required": true
+      },
+      {
+        "phrase_id": "Q06-P03",
+        "phrase_text": "Halo Siti",
+        "evidence_ids": [
+          "E6"
+        ],
+        "category": "normal",
+        "adjudication_status": "DISTRACTOR",
+        "artifact_field": "message",
+        "start_offset": 0,
+        "end_offset": 9,
+        "required": false
+      }
+    ]
+  },
+  {
+    "case_id": "Q07",
+    "annotations": [
+      {
+        "phrase_id": "Q07-P01",
+        "phrase_text": "Kirim kredensial",
+        "evidence_ids": [
+          "E2"
+        ],
+        "category": "sensitive_data",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 45,
+        "end_offset": 61,
+        "required": true
+      },
+      {
+        "phrase_id": "Q07-P02",
+        "phrase_text": "http://health-record-fix.invalid/update",
+        "evidence_ids": [
+          "E3"
+        ],
+        "category": "url",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 111,
+        "end_offset": 150,
+        "required": true
+      },
+      {
+        "phrase_id": "Q07-P03",
+        "phrase_text": "Halo Mira",
+        "evidence_ids": [
+          "E6"
+        ],
+        "category": "normal",
+        "adjudication_status": "DISTRACTOR",
+        "artifact_field": "message",
+        "start_offset": 0,
+        "end_offset": 9,
+        "required": false
+      }
+    ]
+  },
+  {
+    "case_id": "Q08",
+    "annotations": [
+      {
+        "phrase_id": "Q08-P01",
+        "phrase_text": "kata sandi teknisi",
+        "evidence_ids": [
+          "E2"
+        ],
+        "category": "sensitive_data",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 64,
+        "end_offset": 82,
+        "required": true
+      },
+      {
+        "phrase_id": "Q08-P02",
+        "phrase_text": "http://campus-gate-cloud.invalid/controller",
+        "evidence_ids": [
+          "E3"
+        ],
+        "category": "url",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 131,
+        "end_offset": 174,
+        "required": true
+      },
+      {
+        "phrase_id": "Q08-P03",
+        "phrase_text": "Halo Petugas Parkir",
+        "evidence_ids": [
+          "E6"
+        ],
+        "category": "normal",
+        "adjudication_status": "DISTRACTOR",
+        "artifact_field": "message",
+        "start_offset": 0,
+        "end_offset": 19,
+        "required": false
+      }
+    ]
+  },
+  {
+    "case_id": "Q09",
+    "annotations": [
+      {
+        "phrase_id": "Q09-P01",
+        "phrase_text": "masukkan PIN",
+        "evidence_ids": [
+          "E2"
+        ],
+        "category": "sensitive_data",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 68,
+        "end_offset": 80,
+        "required": true
+      },
+      {
+        "phrase_id": "Q09-P02",
+        "phrase_text": "http://donasi-masjid.invalid/verify",
+        "evidence_ids": [
+          "E3"
+        ],
+        "category": "url",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 114,
+        "end_offset": 149,
+        "required": true
+      },
+      {
+        "phrase_id": "Q09-P03",
+        "phrase_text": "Halo Pengurus Masjid",
+        "evidence_ids": [
+          "E6"
+        ],
+        "category": "normal",
+        "adjudication_status": "DISTRACTOR",
+        "artifact_field": "message",
+        "start_offset": 0,
+        "end_offset": 20,
+        "required": false
+      }
+    ]
+  },
+  {
+    "case_id": "Q10",
+    "annotations": [
+      {
+        "phrase_id": "Q10-P01",
+        "phrase_text": "masukkan PIN",
+        "evidence_ids": [
+          "E2"
+        ],
+        "category": "sensitive_data",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 63,
+        "end_offset": 75,
+        "required": true
+      },
+      {
+        "phrase_id": "Q10-P02",
+        "phrase_text": "http://qris-merchant-check.invalid/refund",
+        "evidence_ids": [
+          "E3"
+        ],
+        "category": "url",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 104,
+        "end_offset": 145,
+        "required": true
+      },
+      {
+        "phrase_id": "Q10-P03",
+        "phrase_text": "Halo Kasir Kantin",
+        "evidence_ids": [
+          "E6"
+        ],
+        "category": "normal",
+        "adjudication_status": "DISTRACTOR",
+        "artifact_field": "message",
+        "start_offset": 0,
+        "end_offset": 17,
+        "required": false
+      }
+    ]
+  },
+  {
+    "case_id": "Q11",
+    "annotations": [
+      {
+        "phrase_id": "Q11-P01",
+        "phrase_text": "akun sekolah",
+        "evidence_ids": [
+          "E2"
+        ],
+        "category": "sensitive_data",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 105,
+        "end_offset": 117,
+        "required": true
+      },
+      {
+        "phrase_id": "Q11-P02",
+        "phrase_text": "http://event-wifi-login.invalid/signin",
+        "evidence_ids": [
+          "E3"
+        ],
+        "category": "url",
+        "adjudication_status": "REQUIRED",
+        "artifact_field": "message",
+        "start_offset": 138,
+        "end_offset": 176,
+        "required": true
+      },
+      {
+        "phrase_id": "Q11-P03",
+        "phrase_text": "Halo Panitia Acara",
+        "evidence_ids": [
+          "E6"
+        ],
+        "category": "normal",
+        "adjudication_status": "DISTRACTOR",
+        "artifact_field": "message",
+        "start_offset": 0,
+        "end_offset": 18,
+        "required": false
+      }
+    ]
+  }
+]

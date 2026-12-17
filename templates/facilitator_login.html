@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Fasilitator — CyberQuest AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <style>
+        .auth-container {
+            width: min(440px, 92%);
+            margin: 80px auto;
+            background: var(--panel);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        .auth-logo { width: 56px; height: 56px; margin-bottom: 12px; }
+        .auth-title { font-size: 1.35rem; color: #fff; margin-bottom: 6px; }
+        .auth-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px; }
+        .auth-form { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+        .auth-input-group label { font-size: 0.82rem; color: #8da9b6; display: block; margin-bottom: 6px; }
+        .auth-input {
+            width: 100%;
+            padding: 12px 14px;
+            background: #111d24;
+            border: 1px solid var(--panel-border);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .auth-input:focus { border-color: var(--accent); }
+        .auth-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent);
+            color: #0b151b;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .auth-btn:hover { filter: brightness(1.1); }
+        .auth-alert {
+            background: rgba(255, 82, 82, 0.15);
+            border: 1px solid #ff5252;
+            color: #ff6b6b;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+        .back-link { display: inline-block; margin-top: 20px; color: var(--text-muted); text-decoration: none; font-size: 0.82rem; }
+        .back-link:hover { color: var(--accent); }
+    </style>
+</head>
+<body class="dashboard-cyber-body">
+    <div class="auth-container">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="auth-logo">
+        <h3 class="auth-title">Otentikasi Fasilitator PkM</h3>
+        <p class="auth-sub">Masukkan Kunci Akses (Passkey) Fasilitator / Dosen untuk membuka Panel Pengawasan.</p>
+
+        {% if error %}
+        <div class="auth-alert">
+            ⚠️ {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" class="auth-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="auth-input-group">
+                <label for="passkey">Kunci Akses (Passkey):</label>
+                <input type="password" id="passkey" name="passkey" class="auth-input" placeholder="Masukkan passkey..." required autofocus>
+            </div>
+            <button type="submit" class="auth-btn">Masuk ke Panel Fasilitator →</button>
+        </form>
+
+        <a href="{{ url_for('dashboard') }}" class="back-link">← Kembali ke Halaman Utama</a>
+    </div>
+</body>
+</html>

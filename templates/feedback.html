@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuesioner Feedback Peserta - CyberQuest AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <style>
+        .feedback-container { width: min(840px, 92%); margin: 40px auto 80px; }
+        .feedback-header { text-align: center; margin-bottom: 32px; }
+        .form-card { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; padding: 24px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+        .likert-group { margin-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 18px; }
+        .likert-group:last-child { border-bottom: none; }
+        .likert-title { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+        .likert-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px; }
+        .likert-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .likert-btn-label { display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(18, 32, 40, 0.7); border: 1px solid var(--panel-border); border-radius: 8px; padding: 12px 6px; cursor: pointer; text-align: center; transition: all 0.2s; }
+        .likert-btn-label:hover { border-color: var(--accent); background: rgba(65, 217, 223, 0.08); }
+        .likert-btn-label input[type="radio"] { margin-bottom: 6px; accent-color: var(--accent); }
+        .likert-btn-label span { font-size: 0.76rem; color: #d0e4ea; font-weight: 600; }
+        .student-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
+        .info-field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+        .info-field input, .info-field textarea { width: 100%; background: #0c151b; border: 1px solid var(--panel-border); border-radius: 8px; padding: 10px 14px; color: #fff; font-size: 0.92rem; box-sizing: border-box; }
+        .info-field input:focus, .info-field textarea:focus { border-color: var(--accent); outline: none; }
+        .thank-you-box { display: none; background: rgba(61, 220, 132, 0.1); border: 2px solid #3ddc84; border-radius: 14px; padding: 36px 24px; text-align: center; }
+        .thank-you-icon { font-size: 3.5rem; margin-bottom: 12px; }
+        @media (max-width: 600px) {
+            .likert-options { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <header class="hud-topbar">
+        <div class="hud-brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="CyberQuest AI Logo" class="brand-logo-img">
+            <h2>CyberQuest AI — Evaluasi PkM</h2>
+        </div>
+        <div class="hud-actions">
+            <a href="{{ url_for('school_map') }}" class="btn-secondary">Peta Sekolah</a>
+        </div>
+    </header>
+
+    <main class="feedback-container">
+        <div class="feedback-header">
+            <span class="eyebrow">INSTRUMEN EVALUASI RESMI PANDUAN PkM</span>
+            <h2>Formulir Feedback Peserta Pelatihan</h2>
+            <p style="color:var(--text-muted); max-width:640px; margin: 8px auto 0;">
+                Sesuai dengan Bagian 6 Panduan Proyek Keamanan Data: Umpan balik ini menilai pengalaman Anda pada 4 aspek utama (Skala 1 = Sangat Tidak Setuju s.d. 4 = Sangat Setuju).
+            </p>
+        </div>
+
+        <form id="feedbackForm" onsubmit="submitFeedback(event)">
+            <!-- Identitas Peserta -->
+            <div class="form-card">
+                <h4 style="margin:0 0 16px; color:var(--accent);">👤 Identitas Peserta</h4>
+                <div class="student-info-grid">
+                    <div class="info-field">
+                        <label for="fbName">Nama Lengkap:</label>
+                        <input type="text" id="fbName" name="name" placeholder="Nama Peserta" value="{{ session.get('student_name', '') }}" required>
+                    </div>
+                    <div class="info-field">
+                        <label for="fbEmail">Email:</label>
+                        <input type="email" id="fbEmail" name="email" placeholder="email@sekolah.sch.id" value="{{ session.get('student_email', '') }}" required>
+                    </div>
+                    <div class="info-field">
+                        <label for="fbPhone">Nomor HP / WhatsApp:</label>
+                        <input type="tel" id="fbPhone" name="phone" placeholder="08xxxxxxxxxx" value="{{ session.get('student_phone', '') }}" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Aspek Likert Resmi -->
+            <div class="form-card">
+                <h4 style="margin:0 0 20px; color:var(--accent);">⭐ Evaluasi 4 Aspek Kegiatan</h4>
+
+                <!-- 1. Edukatif -->
+                <div class="likert-group">
+                    <div class="likert-title">1. Aspek Edukatif</div>
+                    <div class="likert-desc">Kegiatan ABDIMAS bermanfaat dan menjawab kebutuhan Peserta dalam mengenali bahaya phishing dan penipuan siber.</div>
+                    <div class="likert-options">
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_edukatif" value="1" required>
+                            <span>1 - Sangat Tidak Setuju</span>
+                        </label>
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_edukatif" value="2" required>
+                            <span>2 - Tidak Setuju</span>
+                        </label>
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_edukatif" value="3" required>
+                            <span>3 - Setuju</span>
+                        </label>
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_edukatif" value="4" required checked>
+                            <span>4 - Sangat Setuju</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 2. Objektif -->
+                <div class="likert-group">
+                    <div class="likert-title">2. Aspek Objektif</div>
+                    <div class="likert-desc">Materi yang disampaikan sesuai dengan kondisi nyata dan masalah keamanan siber yang dihadapi peserta di lingkungan sekolah.</div>
+                    <div class="likert-options">
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_objektif" value="1" required>
+                            <span>1 - Sangat Tidak Setuju</span>
+                        </label>
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_objektif" value="2" required>
+                            <span>2 - Tidak Setuju</span>
+                        </label>
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_objektif" value="3" required>
+                            <span>3 - Setuju</span>
+                        </label>
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_objektif" value="4" required checked>
+                            <span>4 - Sangat Setuju</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 3. Akuntabel -->
+                <div class="likert-group">
+                    <div class="likert-title">3. Aspek Akuntabel</div>
+                    <div class="likert-desc">Materi disampaikan dengan jelas, terstruktur, berbasis data ilmiah, dan mudah dipahami oleh peserta.</div>
+                    <div class="likert-options">
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_akuntabel" value="1" required>
+                            <span>1 - Sangat Tidak Setuju</span>
+                        </label>
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_akuntabel" value="2" required>
+                            <span>2 - Tidak Setuju</span>
+                        </label>
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_akuntabel" value="3" required>
+                            <span>3 - Setuju</span>
+                        </label>
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_akuntabel" value="4" required checked>
+                            <span>4 - Sangat Setuju</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 4. Transparan -->
+                <div class="likert-group">
+                    <div class="likert-title">4. Aspek Transparan</div>
+                    <div class="likert-desc">Peserta dilibatkan secara aktif dalam pelaksanaan kegiatan dan investigasi interaktif aplikasi CyberQuest AI.</div>
+                    <div class="likert-options">
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_transparan" value="1" required>
+                            <span>1 - Sangat Tidak Setuju</span>
+                        </label>
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_transparan" value="2" required>
+                            <span>2 - Tidak Setuju</span>
+                        </label>
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_transparan" value="3" required>
+                            <span>3 - Setuju</span>
+                        </label>
+                        <label class="likert-btn-label">
+                            <input type="radio" name="likert_transparan" value="4" required checked>
+                            <span>4 - Sangat Setuju</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saran Kualitatif -->
+            <div class="form-card">
+                <div class="info-field">
+                    <label for="fbSuggestions"><strong>Saran Topik Kegiatan Berikutnya:</strong></label>
+                    <textarea id="fbSuggestions" name="suggestions" rows="3" placeholder="Tuliskan topik keamanan siber lain yang ingin dipelajari (misal: pengamanan akun media sosial, pemulihan malware, dll)..." required></textarea>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 32px;">
+                <button type="submit" id="btnSubmitFeedback" class="btn-primary" style="font-size:1.05rem; padding: 12px 34px;">
+                    Kirim Kuesioner Evaluasi PkM →
+                </button>
+            </div>
+        </form>
+
+        <div id="thankYouBox" class="thank-you-box">
+            <div class="thank-you-icon">🎖️</div>
+            <h3 style="color:#3ddc84; margin-bottom:8px;">Terima Kasih Banyak atas Partisipasi Anda!</h3>
+            <p style="color:#d0e4ea; max-width: 580px; margin: 0 auto 24px;">
+                Seluruh rangkaian kegiatan pembelajaran siber, 10 misi investigasi, tes awal/akhir, dan evaluasi umpan balik telah berhasil diselesaikan secara sempurna.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+                <button type="button" class="btn-secondary" onclick="window.print()">🖨️ Cetak Piagam Kelulusan</button>
+                <a href="{{ url_for('facilitator') }}" class="btn-primary">Buka Dashboard Fasilitator PkM →</a>
+                <a href="{{ url_for('dashboard') }}" class="btn-secondary">Beranda</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        async function submitFeedback(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmitFeedback');
+            btn.disabled = true;
+            btn.textContent = 'Menyimpan evaluasi...';
+
+            const form = document.getElementById('feedbackForm');
+            const formData = new FormData(form);
+
+            const payload = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                likert_edukatif: parseInt(formData.get('likert_edukatif')),
+                likert_objektif: parseInt(formData.get('likert_objektif')),
+                likert_akuntabel: parseInt(formData.get('likert_akuntabel')),
+                likert_transparan: parseInt(formData.get('likert_transparan')),
+                suggestions: formData.get('suggestions')
+            };
+
+            try {
+                const res = await fetch('/api/feedback', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    form.style.display = 'none';
+                    const box = document.getElementById('thankYouBox');
+                    box.style.display = 'block';
+                    window.scrollTo({ top: box.offsetTop - 80, behavior: 'smooth' });
+                } else {
+                    alert(data.error || 'Terjadi kesalahan pengiriman.');
+                    btn.disabled = false;
+                    btn.textContent = 'Kirim Kuesioner Evaluasi PkM →';
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Gagal menghubungi server.');
+                btn.disabled = false;
+                btn.textContent = 'Kirim Kuesioner Evaluasi PkM →';
+            }
+        }
+    </script>
+</body>
+</html>

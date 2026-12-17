@@ -19,8 +19,14 @@ CyberQuest-Deploy.zip
 *.doc
 *.xlsx
 *.pptx
-*.html
-*.db
+
+# Track templates and static HTML (needed for web app)
+!templates/*.html
+!static/**/*.html
+
+# Track database files
+!data/*.db
+!data/**/*.db
 
 # Track trained models
 !models/*.joblib
@@ -29,9 +35,5 @@ CyberQuest-Deploy.zip
 !data/cases/*
 !data/leaderboard.db
 
-# Track trained models
-!models/*.joblib
-!data/raw/*.csv
-!data/processed/*.csv
-!data/cases/*
-!data/leaderboard.db
+# Exclude docs folder (keep locally)
+docs/

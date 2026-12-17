@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Fasilitator PkM - CyberQuest AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <style>
+        .facilitator-container { width: min(1140px, 94%); margin: 30px auto 60px; }
+        .facilitator-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; border-bottom: 1px solid var(--panel-border); padding-bottom: 18px; flex-wrap: wrap; gap: 16px; }
+        .fac-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 28px; }
+        .fac-card { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; padding: 20px; }
+        .fac-card span { font-size: 0.8rem; color: var(--text-muted); }
+        .fac-card strong { display: block; font-size: 1.8rem; margin-top: 6px; color: var(--accent); }
+        .table-responsive { overflow-x: auto; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; padding: 18px; margin-bottom: 28px; }
+        table.cases-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        table.cases-table th, table.cases-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #243945; }
+        table.cases-table th { background: #122028; color: var(--accent); font-weight: 700; }
+        .badge-risk-high { background: rgba(255, 82, 82, 0.2); color: #ff6b6b; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.75rem; }
+        .badge-risk-safe { background: rgba(61, 220, 132, 0.2); color: #51cf66; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.75rem; }
+        .badge-risk-branch { background: rgba(255, 170, 51, 0.2); color: #ffa94d; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.75rem; }
+        .feedback-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+        .feedback-item { background: #111d24; border: 1px solid var(--panel-border); border-radius: 10px; padding: 14px; text-align: center; }
+        .feedback-item strong { display: block; font-size: 1.5rem; color: #ffe066; margin-top: 4px; }
+        @media print {
+            .hud-topbar, .btn-print, .btn-secondary, .back-link { display: none !important; }
+            body { background: #fff; color: #000; }
+            .fac-card, .table-responsive, .feedback-item { border: 1px solid #ccc; background: #fff; color: #000; }
+            table.cases-table th { background: #eee; color: #000; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Topbar HUD -->
+    <header class="hud-topbar">
+        <div class="hud-brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="CyberQuest AI Logo" class="brand-logo-img">
+            <h2>CyberQuest AI — Fasilitator Panel</h2>
+        </div>
+        <div class="hud-actions">
+            <a href="{{ url_for('school_map') }}" class="btn-secondary">Peta Sekolah</a>
+            <a href="{{ url_for('dashboard') }}" class="btn-secondary">Beranda</a>
+            <a href="{{ url_for('facilitator_logout') }}" class="btn-secondary" style="border-color:#ff5252; color:#ff6b6b;">Keluar</a>
+        </div>
+    </header>
+
+    <main class="facilitator-container">
+        <div class="facilitator-header">
+            <div>
+                <span class="eyebrow">MONITORING & EVALUASI ABDIMAS (PKM)</span>
+                <h3>Dashboard Fasilitator & Evaluasi Pembelajaran</h3>
+                <p>Rekapitulasi kesiapan 10 kasus simulasi, tolok ukur hasil belajar siswa, dan metrik umpan balik kegiatan.</p>
+                {% if stats.is_simulated_benchmark %}
+                <span style="display:inline-block; margin-top:4px; font-size:0.75rem; background:rgba(255,170,51,0.15); color:#ffa94d; padding:2px 8px; border-radius:4px; border:1px solid #ffa94d;">
+                    ℹ️ Menampilkan tolok ukur acuan (benchmark PkM). Data riil akan otomatis terakumulasi saat siswa mengisi Pre-Test/Post-Test.
+                </span>
+                {% else %}
+                <span style="display:inline-block; margin-top:4px; font-size:0.75rem; background:rgba(61,220,132,0.15); color:#51cf66; padding:2px 8px; border-radius:4px; border:1px solid #3ddc84;">
+                    ✓ Data riil dari {{ stats.total_participants }} peserta terhubung aktif.
+                </span>
+                {% endif %}
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="{{ url_for('export_facilitator_csv') }}" class="btn-primary" style="background:#0b808e; border-color:#0b808e; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                    📥 Unduh Rekap CSV (Laporan UAS)
+                </a>
+                <button type="button" class="btn-primary btn-print" onclick="window.print()">🖨️ Cetak Laporan Kegiatan</button>
+            </div>
+        </div>
+
+        <!-- Metric KPI Cards -->
+        <div class="fac-grid">
+            <div class="fac-card">
+                <span>Total Misi Terverifikasi</span>
+                <strong>{{ missions|length }} Kasus</strong>
+                <small style="color:var(--text-muted)">7 Berisiko & 3 Sah (Aman)</small>
+            </div>
+            <div class="fac-card">
+                <span>Rata-Rata Skor Pre-Test</span>
+                <strong>{{ stats.avg_pre_test }}%</strong>
+                <small style="color:#ffa94d">Pemahaman awal sebelum praktik</small>
+            </div>
+            <div class="fac-card">
+                <span>Rata-Rata Skor Post-Test</span>
+                <strong>{{ stats.avg_post_test }}%</strong>
+                <small style="color:#51cf66">Peningkatan literasi (+{{ stats.delta_increase }}%)</small>
+            </div>
+            <div class="fac-card">
+                <span>Kepuasan Kegiatan (Likert)</span>
+                <strong>{{ stats.likert_overall }} / 4.0</strong>
+                <small style="color:#ffe066">Indeks kepuasan ({{ stats.total_participants }} responden)</small>
+            </div>
+        </div>
+
+        <!-- 2. BKT Competency Profiling & Intelligence Overview (Tahap 4B) -->
+        <div style="margin-bottom: 28px;">
+            <div style="margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h4 style="margin: 0 0 4px; font-size: 1.15rem; color: #ffffff;">
+                        🧠 Distribusi Penguasaan 4 Kompetensi Siber (Bayesian Knowledge Tracing)
+                    </h4>
+                    <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted);">
+                        Sesuai kaidah metodologi BKT: Hanya peserta dengan <strong>minimal 2 observasi</strong> yang dimasukkan ke dalam perhitungan rata-rata penguasaan.
+                    </p>
+                </div>
+                <div style="font-size: 0.8rem; background: #122028; border: 1px solid var(--panel-border); padding: 4px 12px; border-radius: 6px;">
+                    Peserta Terdaftar: <strong>{{ bkt_overview.total_players }}</strong> | Total Attempt: <strong>{{ bkt_overview.total_attempts }}</strong>
+                </div>
+            </div>
+
+            <div class="fac-grid">
+                {% set s_sender = bkt_overview.skills_summary.sender_verification %}
+                <div class="fac-card" style="border-top: 3px solid #00e5ff;">
+                    <span>1. Sender Verification</span>
+                    {% if s_sender.average_mastery_percent is not none %}
+                    <strong style="color: #00e5ff;">{{ s_sender.average_mastery_percent }}%</strong>
+                    <small style="color: #51cf66;">Dihitung dari {{ s_sender.sample_size }} peserta cukup data</small>
+                    {% else %}
+                    <strong style="color: #ffaa33; font-size: 1.3rem;">Belum cukup data</strong>
+                    <small style="color: #8da9b6;">Seluruh peserta observasi &lt; 2</small>
+                    {% endif %}
+                    <div style="font-size: 0.74rem; color: #728c99; margin-top: 6px;">
+                        {{ s_sender.insufficient_participants }} peserta perlu observasi tambahan
+                    </div>
+                </div>
+
+                {% set s_url = bkt_overview.skills_summary.url_verification %}
+                <div class="fac-card" style="border-top: 3px solid #3ddc84;">
+                    <span>2. URL Verification</span>
+                    {% if s_url.average_mastery_percent is not none %}
+                    <strong style="color: #3ddc84;">{{ s_url.average_mastery_percent }}%</strong>
+                    <small style="color: #51cf66;">Dihitung dari {{ s_url.sample_size }} peserta cukup data</small>
+                    {% else %}
+                    <strong style="color: #ffaa33; font-size: 1.3rem;">Belum cukup data</strong>
+                    <small style="color: #8da9b6;">Seluruh peserta observasi &lt; 2</small>
+                    {% endif %}
+                    <div style="font-size: 0.74rem; color: #728c99; margin-top: 6px;">
+                        {{ s_url.insufficient_participants }} peserta perlu observasi tambahan
+                    </div>
+                </div>
+
+                {% set s_se = bkt_overview.skills_summary.social_engineering %}
+                <div class="fac-card" style="border-top: 3px solid #ffaa33;">
+                    <span>3. Social Engineering</span>
+                    {% if s_se.average_mastery_percent is not none %}
+                    <strong style="color: #ffaa33;">{{ s_se.average_mastery_percent }}%</strong>
+                    <small style="color: #51cf66;">Dihitung dari {{ s_se.sample_size }} peserta cukup data</small>
+                    {% else %}
+                    <strong style="color: #ffaa33; font-size: 1.3rem;">Belum cukup data</strong>
+                    <small style="color: #8da9b6;">Seluruh peserta observasi &lt; 2</small>
+                    {% endif %}
+                    <div style="font-size: 0.74rem; color: #728c99; margin-top: 6px;">
+                        {{ s_se.insufficient_participants }} peserta perlu observasi tambahan
+                    </div>
+                </div>
+
+                {% set s_safe = bkt_overview.skills_summary.safe_decision %}
+                <div class="fac-card" style="border-top: 3px solid #ffe066;">
+                    <span>4. Safe Decision</span>
+                    {% if s_safe.average_mastery_percent is not none %}
+                    <strong style="color: #ffe066;">{{ s_safe.average_mastery_percent }}%</strong>
+                    <small style="color: #51cf66;">Dihitung dari {{ s_safe.sample_size }} peserta cukup data</small>
+                    {% else %}
+                    <strong style="color: #ffaa33; font-size: 1.3rem;">Belum cukup data</strong>
+                    <small style="color: #8da9b6;">Seluruh peserta observasi &lt; 2</small>
+                    {% endif %}
+                    <div style="font-size: 0.74rem; color: #728c99; margin-top: 6px;">
+                        {{ s_safe.insufficient_participants }} peserta perlu observasi tambahan
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Participants Learning Progression Table (Tahap 4B) -->
+        <div class="table-responsive">
+            <h4 style="margin: 0 0 14px; font-size: 1.1rem; color: #ffffff;">
+                👥 Tabel Perkembangan Kompetensi Peserta & Riwayat Latihan
+            </h4>
+            <table class="cases-table">
+                <thead>
+                    <tr>
+                        <th>Identitas Peserta</th>
+                        <th>Selesai</th>
+                        <th>Attempt</th>
+                        <th>Sender Verif</th>
+                        <th>URL Verif</th>
+                        <th>Social Eng</th>
+                        <th>Safe Decision</th>
+                        <th>Status Profiling</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in bkt_overview.participants %}
+                    <tr>
+                        <td>
+                            <strong>{{ p.display_name }}</strong>
+                            <div style="font-size: 0.74rem; color: var(--text-muted);">{{ p.player_id[:8] }}...</div>
+                        </td>
+                        <td>{{ p.cases_completed }} / 10</td>
+                        <td>{{ p.attempts_count }}x</td>
+                        <td>
+                            {% if p.skills.sender_verification and p.skills.sender_verification.is_sufficient %}
+                                <span style="color:#00e5ff; font-weight:700;">{{ p.skills.sender_verification.p_known_percent }}%</span>
+                                <small style="color:#728c99;">({{ p.skills.sender_verification.observations }} obs)</small>
+                            {% else %}
+                                <span style="color:#728c99; font-size:0.75rem;">Kurang Data</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if p.skills.url_verification and p.skills.url_verification.is_sufficient %}
+                                <span style="color:#3ddc84; font-weight:700;">{{ p.skills.url_verification.p_known_percent }}%</span>
+                                <small style="color:#728c99;">({{ p.skills.url_verification.observations }} obs)</small>
+                            {% else %}
+                                <span style="color:#728c99; font-size:0.75rem;">Kurang Data</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if p.skills.social_engineering and p.skills.social_engineering.is_sufficient %}
+                                <span style="color:#ffaa33; font-weight:700;">{{ p.skills.social_engineering.p_known_percent }}%</span>
+                                <small style="color:#728c99;">({{ p.skills.social_engineering.observations }} obs)</small>
+                            {% else %}
+                                <span style="color:#728c99; font-size:0.75rem;">Kurang Data</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if p.skills.safe_decision and p.skills.safe_decision.is_sufficient %}
+                                <span style="color:#ffe066; font-weight:700;">{{ p.skills.safe_decision.p_known_percent }}%</span>
+                                <small style="color:#728c99;">({{ p.skills.safe_decision.observations }} obs)</small>
+                            {% else %}
+                                <span style="color:#728c99; font-size:0.75rem;">Kurang Data</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if p.has_sufficient_data %}
+                                {% if p.weak_skills %}
+                                    <span class="badge-risk-branch" title="Perlu penguatan pada: {{ p.weak_skills|join(', ') }}">
+                                        Perlu Latihan ({{ p.weak_skills|length }})
+                                    </span>
+                                {% else %}
+                                    <span class="badge-risk-safe">Kompeten</span>
+                                {% endif %}
+                            {% else %}
+                                <span style="background:rgba(255,170,51,0.15); color:#ffa94d; padding:2px 8px; border-radius:4px; font-size:0.75rem;">
+                                    Belum Cukup Data
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" style="text-align:center; color:var(--text-muted); padding:20px;">
+                            Belum ada aktivitas peserta terekam.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Cases Repository Table -->
+        <div class="table-responsive">
+            <h4 style="margin: 0 0 14px; font-size: 1.1rem;">📋 Daftar 10 Skenario Kasus & Kunci Evaluasi</h4>
+            <table class="cases-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Lokasi</th>
+                        <th>Judul Kasus</th>
+                        <th>Karakter Pelapor</th>
+                        <th>Tipe Skenario</th>
+                        <th>Kunci Tindakan Aman</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in missions %}
+                    <tr>
+                        <td><strong>{{ c.case_id }}</strong></td>
+                        <td>{{ c.location_name }}</td>
+                        <td>{{ c.title }}</td>
+                        <td>{{ c.character.name }} ({{ c.character.role }})</td>
+                        <td>
+                            {% if c.has_branching %}
+                            <span class="badge-risk-branch">Bercabang (Branching)</span>
+                            {% elif c.action_key == 'A' and 'Aman' in c.consequence.A.title %}
+                            <span class="badge-risk-high">Phishing / Ancaman</span>
+                            {% else %}
+                            <span class="badge-risk-safe">Komunikasi Resmi Sah</span>
+                            {% endif %}
+                        </td>
+                        <td><code>[{{ c.action_key }}]</code> {{ c.action_options[0].label }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Feedback Participants Overview -->
+        <div class="table-responsive">
+            <h4 style="margin: 0 0 8px; font-size: 1.1rem;">🌟 Rekapitulasi 4 Aspek Kuesioner Peserta (Skala Likert 1–4)</h4>
+            <p style="margin: 0 0 14px; font-size: 0.85rem; color: var(--text-muted);">
+                Sesuai dengan ketentuan Bagian 6 Panduan Dosen: Edukatif, Objektif, Akuntabel, dan Transparan.
+            </p>
+            <div class="feedback-grid">
+                <div class="feedback-item">
+                    <span>1. Edukatif</span>
+                    <strong>{{ stats.likert_aspects.edukatif }} / 4.0</strong>
+                    <small style="color:var(--text-muted)">Menjawab kebutuhan literasi</small>
+                </div>
+                <div class="feedback-item">
+                    <span>2. Objektif</span>
+                    <strong>{{ stats.likert_aspects.objektif }} / 4.0</strong>
+                    <small style="color:var(--text-muted)">Materi relevan dengan siswa</small>
+                </div>
+                <div class="feedback-item">
+                    <span>3. Akuntabel</span>
+                    <strong>{{ stats.likert_aspects.akuntabel }} / 4.0</strong>
+                    <small style="color:var(--text-muted)">Penyampaian jelas & terukur</small>
+                </div>
+                <div class="feedback-item">
+                    <span>4. Transparan</span>
+                    <strong>{{ stats.likert_aspects.transparan }} / 4.0</strong>
+                    <small style="color:var(--text-muted)">Keterlibatan aktif simulasi</small>
+                </div>
+            </div>
+        </div>
+
+        {% if stats.recent_feedback %}
+        <!-- Recent Student Suggestions Table -->
+        <div class="table-responsive">
+            <h4 style="margin: 0 0 12px; font-size: 1.1rem;">💬 Saran Topik Kegiatan Berikutnya dari Peserta</h4>
+            <table class="cases-table">
+                <thead>
+                    <tr>
+                        <th style="width:25%;">Nama Siswa / Peran</th>
+                        <th>Saran / Umpan Balik Kualitatif</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for fb in stats.recent_feedback %}
+                    <tr>
+                        <td><strong>{{ fb.name }}</strong> <small style="color:var(--text-muted)">({{ fb.role }})</small></td>
+                        <td>"{{ fb.suggestion }}"</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </main>
+</body>
+</html>

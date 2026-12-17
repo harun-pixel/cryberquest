@@ -1,0 +1,142 @@
+[
+  {
+    "case_id": "Q01",
+    "required_evidence_ids": [
+      "E2",
+      "E5",
+      "E3",
+      "E1"
+    ],
+    "review_required_evidence_ids": [
+      "E5"
+    ],
+    "distractor_phrase_ids": [
+      "Q01-P05"
+    ],
+    "contract_version": "s05.5-phrase-pilot-v1"
+  },
+  {
+    "case_id": "Q02",
+    "required_evidence_ids": [
+      "E2",
+      "E5",
+      "E3"
+    ],
+    "review_required_evidence_ids": [],
+    "distractor_phrase_ids": [
+      "Q02-P05"
+    ],
+    "contract_version": "s05.5-phrase-pilot-v1"
+  },
+  {
+    "case_id": "Q03",
+    "required_evidence_ids": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "review_required_evidence_ids": [],
+    "distractor_phrase_ids": [
+      "Q03-P04"
+    ],
+    "contract_version": "s05.5-phrase-pilot-v1"
+  },
+  {
+    "case_id": "Q04",
+    "required_evidence_ids": [
+      "E2",
+      "E5",
+      "E3"
+    ],
+    "review_required_evidence_ids": [],
+    "distractor_phrase_ids": [
+      "Q04-P04"
+    ],
+    "contract_version": "s05.5-phrase-pilot-v1"
+  },
+  {
+    "case_id": "Q05",
+    "required_evidence_ids": [
+      "E5",
+      "E2",
+      "E3"
+    ],
+    "review_required_evidence_ids": [],
+    "distractor_phrase_ids": [
+      "Q05-P04"
+    ],
+    "contract_version": "s05.5-phrase-pilot-v1"
+  },
+  {
+    "case_id": "Q06",
+    "required_evidence_ids": [
+      "E1",
+      "E3"
+    ],
+    "review_required_evidence_ids": [],
+    "distractor_phrase_ids": [
+      "Q06-P03"
+    ],
+    "contract_version": "s05.5-phrase-pilot-v1"
+  },
+  {
+    "case_id": "Q07",
+    "required_evidence_ids": [
+      "E2",
+      "E3"
+    ],
+    "review_required_evidence_ids": [],
+    "distractor_phrase_ids": [
+      "Q07-P03"
+    ],
+    "contract_version": "s05.5-phrase-pilot-v1"
+  },
+  {
+    "case_id": "Q08",
+    "required_evidence_ids": [
+      "E2",
+      "E3"
+    ],
+    "review_required_evidence_ids": [],
+    "distractor_phrase_ids": [
+      "Q08-P03"
+    ],
+    "contract_version": "s05.5-phrase-pilot-v1"
+  },
+  {
+    "case_id": "Q09",
+    "required_evidence_ids": [
+      "E2",
+      "E3"
+    ],
+    "review_required_evidence_ids": [],
+    "distractor_phrase_ids": [
+      "Q09-P03"
+    ],
+    "contract_version": "s05.5-phrase-pilot-v1"
+  },
+  {
+    "case_id": "Q10",
+    "required_evidence_ids": [
+      "E2",
+      "E3"
+    ],
+    "review_required_evidence_ids": [],
+    "distractor_phrase_ids": [
+      "Q10-P03"
+    ],
+    "contract_version": "s05.5-phrase-pilot-v1"
+  },
+  {
+    "case_id": "Q11",
+    "required_evidence_ids": [
+      "E2",
+      "E3"
+    ],
+    "review_required_evidence_ids": [],
+    "distractor_phrase_ids": [
+      "Q11-P03"
+    ],
+    "contract_version": "s05.5-phrase-pilot-v1"
+  }
+]

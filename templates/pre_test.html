@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-Test (Tes Awal) - CyberQuest AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <style>
+        .quiz-container { width: min(840px, 92%); margin: 40px auto 80px; }
+        .quiz-header { text-align: center; margin-bottom: 32px; }
+        .quiz-card { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; padding: 24px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+        .question-number { font-size: 0.8rem; font-weight: 700; color: var(--accent); letter-spacing: 1px; margin-bottom: 6px; }
+        .question-text { font-size: 1.05rem; font-weight: 600; color: #fff; line-height: 1.5; margin-bottom: 16px; }
+        .options-group { display: flex; flex-direction: column; gap: 10px; }
+        .option-item { display: flex; align-items: flex-start; gap: 12px; background: rgba(18, 32, 40, 0.6); border: 1px solid var(--panel-border); border-radius: 8px; padding: 12px 16px; cursor: pointer; transition: all 0.2s; }
+        .option-item:hover { border-color: var(--accent); background: rgba(65, 217, 223, 0.08); }
+        .option-item input[type="radio"] { margin-top: 3px; accent-color: var(--accent); }
+        .option-label { font-size: 0.92rem; color: #d0e4ea; }
+        .student-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .info-field label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+        .info-field input { width: 100%; background: #0c151b; border: 1px solid var(--panel-border); border-radius: 8px; padding: 10px 14px; color: #fff; font-size: 0.92rem; box-sizing: border-box; }
+        .info-field input:focus { border-color: var(--accent); outline: none; }
+        .result-box { display: none; background: rgba(61, 220, 132, 0.1); border: 2px solid #3ddc84; border-radius: 14px; padding: 28px; text-align: center; margin-bottom: 30px; }
+        .result-score { font-size: 3rem; font-weight: 800; color: #3ddc84; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <header class="hud-topbar">
+        <div class="hud-brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="CyberQuest AI Logo" class="brand-logo-img">
+            <h2>CyberQuest AI — Pre-Test</h2>
+        </div>
+        <div class="hud-actions">
+            <a href="{{ url_for('dashboard') }}" class="btn-secondary">Beranda</a>
+        </div>
+    </header>
+
+    <main class="quiz-container">
+        <div class="quiz-header">
+            <span class="eyebrow">TAHAP 1: EVALUASI PEMAHAMAN AWAL</span>
+            <h2>Tes Awal (Pre-Test) Literasi Keamanan Digital</h2>
+            <p style="color:var(--text-muted); max-width:620px; margin: 8px auto 0;">
+                Jawablah 5 pertanyaan singkat ini sebelum memulai misi investigasi sekolah untuk mengukur pengetahuan dasar Anda mengenai deteksi phishing dan penipuan siber.
+            </p>
+        </div>
+
+        <form id="preTestForm" onsubmit="submitPreTest(event)">
+            <!-- Student Profile Fields -->
+            <div class="quiz-card">
+                <h4 style="margin:0 0 16px; color:var(--accent);">👤 Data Diri Peserta</h4>
+                <div class="student-info-grid">
+                    <div class="info-field">
+                        <label for="studentName">Nama Lengkap:</label>
+                        <input type="text" id="studentName" name="name" placeholder="Contoh: Andi Pratama" value="{{ session.get('student_name', '') }}" required>
+                    </div>
+                    <div class="info-field">
+                        <label for="studentEmail">Email Siswa / Sekolah:</label>
+                        <input type="email" id="studentEmail" name="email" placeholder="andi@sekolah.sch.id" value="{{ session.get('student_email', '') }}" required>
+                    </div>
+                    <div class="info-field">
+                        <label for="studentPhone">Nomor WhatsApp / HP:</label>
+                        <input type="tel" id="studentPhone" name="phone" placeholder="081234567890" value="{{ session.get('student_phone', '') }}" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Quiz Questions -->
+            {% for q in questions %}
+            <div class="quiz-card">
+                <div class="question-number">PERTANYAAN #{{ loop.index }} DARI {{ questions|length }}</div>
+                <div class="question-text">{{ q.question }}</div>
+                <div class="options-group">
+                    {% for opt in q.options %}
+                    <label class="option-item">
+                        <input type="radio" name="{{ q.id }}" value="{{ opt.id }}" required>
+                        <span class="option-label"><strong>[{{ opt.id }}]</strong> {{ opt.text }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <div style="text-align: center; margin-top: 32px;">
+                <button type="submit" id="btnSubmitPre" class="btn-primary" style="font-size:1.05rem; padding: 12px 32px;">
+                    Kirim Jawaban Pre-Test & Masuk ke Peta Misi →
+                </button>
+            </div>
+        </form>
+
+        <div id="resultBox" class="result-box">
+            <h3>Hasil Evaluasi Pre-Test Berhasil Disimpan!</h3>
+            <p style="color:var(--text-muted);">Skor pemahaman awal Anda:</p>
+            <div class="result-score" id="resultScore">0%</div>
+            <p id="resultFeedback" style="color:#d0e4ea; margin-bottom: 24px;"></p>
+            <a href="{{ url_for('school_map') }}" class="btn-primary" style="font-size: 1.05rem; padding: 12px 30px;">
+                Lanjut ke Peta Sekolah & Mulai Investigasi Misi →
+            </a>
+        </div>
+    </main>
+
+    <script>
+        async function submitPreTest(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmitPre');
+            btn.disabled = true;
+            btn.textContent = 'Menyimpan evaluasi...';
+
+            const form = document.getElementById('preTestForm');
+            const formData = new FormData(form);
+            const answers = {};
+            
+            for (let [key, val] of formData.entries()) {
+                if (key.startsWith('q')) {
+                    answers[key] = val;
+                }
+            }
+
+            const payload = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                answers: answers
+            };
+
+            try {
+                const res = await fetch('/api/pre-test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    form.style.display = 'none';
+                    const resBox = document.getElementById('resultBox');
+                    resBox.style.display = 'block';
+                    document.getElementById('resultScore').textContent = data.percent + '% (' + data.score + '/5)';
+                    document.getElementById('resultFeedback').textContent = 'Jawaban telah tersimpan dalam rekapitulasi data kegiatan PkM. Saatnya menerapkan pemahaman Anda pada simulasi 10 kasus!';
+                    window.scrollTo({ top: resBox.offsetTop - 80, behavior: 'smooth' });
+                } else {
+                    alert(data.error || 'Terjadi kesalahan pengiriman.');
+                    btn.disabled = false;
+                    btn.textContent = 'Kirim Jawaban Pre-Test & Masuk ke Peta Misi →';
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Gagal menghubungi server.');
+                btn.disabled = false;
+                btn.textContent = 'Kirim Jawaban Pre-Test & Masuk ke Peta Misi →';
+            }
+        }
+    </script>
+</body>
+</html>

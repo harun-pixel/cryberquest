@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papan Peringkat · CyberQuest AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <style>
+        :root {
+            --bg-deep: #070c14;
+            --panel-bg: rgba(14, 25, 41, 0.88);
+            --panel-border: rgba(30, 58, 89, 0.85);
+            --accent-cyan: #00e5ff;
+            --accent-glow: rgba(0, 229, 255, 0.25);
+            --gold: #fbbf24;
+            --silver: #cbd5e1;
+            --bronze: #d97706;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 15%, #0e1e33 0%, #060a12 100%);
+            color: #e2e8f0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lb-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 28px;
+            background: rgba(10, 19, 32, 0.95);
+            border-bottom: 1px solid var(--panel-border);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .lb-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lb-badge {
+            background: rgba(0, 229, 255, 0.15);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .lb-header h1 {
+            margin: 0;
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #f8fafc;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-nav {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-nav-primary {
+            background: linear-gradient(135deg, #0284c7, #00e5ff);
+            color: #041424;
+            font-weight: 800;
+            border: none;
+            box-shadow: 0 2px 12px rgba(0, 229, 255, 0.35);
+        }
+
+        .btn-nav-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(0, 229, 255, 0.5);
+        }
+
+        .btn-nav-secondary {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            color: #cbd5e1;
+        }
+
+        .btn-nav-secondary:hover {
+            background: rgba(51, 65, 85, 0.9);
+            color: #fff;
+        }
+
+        .lb-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 28px;
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Hero Banner */
+        .lb-hero {
+            background: linear-gradient(135deg, rgba(14, 34, 61, 0.85), rgba(9, 20, 36, 0.9));
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 14px;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        .lb-hero h2 {
+            margin: 0 0 6px 0;
+            font-size: 1.25rem;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lb-hero p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* Tabs Navigation */
+        .tab-bar {
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #64748b;
+            font-size: 0.92rem;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .tab-btn.active {
+            color: var(--accent-cyan);
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+        }
+
+        /* Leaderboard Table */
+        .table-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .lb-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .lb-table th {
+            padding: 14px 18px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            background: rgba(10, 18, 30, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .lb-table td {
+            padding: 14px 18px;
+            font-size: 0.88rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: #cbd5e1;
+        }
+
+        .lb-table tr:hover td {
+            background: rgba(0, 229, 255, 0.04);
+        }
+
+        .lb-table tr.is-you td {
+            background: rgba(0, 229, 255, 0.12);
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .rank-medal {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+
+        .rank-1 { background: rgba(251, 191, 36, 0.2); color: var(--gold); border: 1px solid var(--gold); }
+        .rank-2 { background: rgba(203, 213, 225, 0.2); color: var(--silver); border: 1px solid var(--silver); }
+        .rank-3 { background: rgba(217, 119, 6, 0.2); color: var(--bronze); border: 1px solid var(--bronze); }
+        .rank-other { color: #64748b; font-weight: 700; }
+
+        .score-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            color: #38bdf8;
+            font-size: 1rem;
+        }
+
+        .room-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+        }
+
+        .room-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .room-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 229, 255, 0.15);
+        }
+
+        .room-code-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            font-weight: 800;
+            background: rgba(0, 229, 255, 0.15);
+            color: var(--accent-cyan);
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="lb-header">
+        <div class="lb-title-group">
+            <span class="lb-badge">🏆 CyberQuest Leaderboard</span>
+            <h1>Papan Peringkat Detektif Siber</h1>
+        </div>
+        <div class="nav-actions">
+            {% if active_room_code %}
+            <a href="{{ url_for('room_scoreboard', room_code=active_room_code) }}" class="btn-nav btn-nav-primary">
+                <span>👥</span>
+                <span>Room Aktif: {{ active_room_code }}</span>
+            </a>
+            {% else %}
+            <a href="{{ url_for('multiplayer_hub') }}" class="btn-nav btn-nav-primary">
+                <span>⚡</span>
+                <span>Mode Multiplayer</span>
+            </a>
+            {% endif %}
+            <a href="{{ url_for('school_map') }}" class="btn-nav btn-nav-secondary">
+                <span>🗺️</span>
+                <span>Peta Sekolah</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="lb-container">
+
+        <section class="lb-hero">
+            <div>
+                <h2>Papan Skor Investigasi Keamanan Digital</h2>
+                <p>Bersaing secara mandiri di <strong>Peringkat Solo</strong> atau buat <strong>Ruang Kompetisi (Room Multiplayer)</strong> bersama teman sekelas untuk melihat siapa detektif siber dengan nilai tertinggi!</p>
+            </div>
+            <div>
+                <a href="{{ url_for('multiplayer_hub') }}" class="btn-nav btn-nav-primary" style="padding: 10px 20px; font-size: 0.95rem;">
+                    <span>🎮</span>
+                    <span>Buat / Gabung Room</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Tab Controls -->
+        <nav class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" id="tabBtnSolo" onclick="showTab('solo')">
+                <span>👤</span>
+                <span>Peringkat Solo (Global)</span>
+            </button>
+            <button type="button" class="tab-btn" id="tabBtnRooms" onclick="showTab('rooms')">
+                <span>👥</span>
+                <span>Ruang Kompetisi Aktif ({{ active_rooms|length }})</span>
+            </button>
+        </nav>
+
+        <!-- Tab 1: Solo Leaderboard -->
+        <section id="tabContentSolo" class="table-card">
+            <table class="lb-table">
+                <thead>
+                    <tr>
+                        <th style="width: 80px; text-align: center;">Posisi</th>
+                        <th>Nama Detektif</th>
+                        <th style="text-align: center;">Kasus Tuntas</th>
+                        <th style="text-align: right;">Total Skor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if solo_players %}
+                        {% for p in solo_players %}
+                        <tr class="{% if current_player_id and p.player_id == current_player_id %}is-you{% endif %}">
+                            <td style="text-align: center;">
+                                {% if p.rank == 1 %}
+                                <span class="rank-medal rank-1">🥇</span>
+                                {% elif p.rank == 2 %}
+                                <span class="rank-medal rank-2">🥈</span>
+                                {% elif p.rank == 3 %}
+                                <span class="rank-medal rank-3">🥉</span>
+                                {% else %}
+                                <span class="rank-other">#{{ p.rank }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <strong>{{ p.player_name }}</strong>
+                                {% if current_player_id and p.player_id == current_player_id %}
+                                <span style="background: #0284c7; color: #fff; font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; margin-left: 6px;">Kamu</span>
+                                {% endif %}
+                            </td>
+                            <td style="text-align: center;">
+                                <span style="font-family: monospace; color: #34d399; font-weight: 700;">{{ p.completed_cases_count }}</span> <span style="font-size: 0.78rem; color: #64748b;">/ 11 Kasus</span>
+                            </td>
+                            <td style="text-align: right;">
+                                <span class="score-badge">{{ p.score }}</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 30px; color: #64748b; font-style: italic;">
+                                Belum ada skor pemain yang tercatat. Selesaikan investigasi pertamamu di peta sekolah!
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Tab 2: Active Rooms -->
+        <section id="tabContentRooms" style="display: none;">
+            {% if active_rooms %}
+            <div class="room-card-grid">
+                {% for r in active_rooms %}
+                <div class="room-card">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <span class="room-code-tag">{{ r.room_code }}</span>
+                        <span style="font-size: 0.78rem; color: #94a3b8;">
+                            Peserta: <strong style="color: #38bdf8;">{{ r.participant_count }}</strong> / {{ r.max_participants }}
+                        </span>
+                    </div>
+                    <div>
+                        <h3 style="margin: 0 0 4px 0; font-size: 1.05rem; color: #f8fafc;">{{ r.room_name }}</h3>
+                        <div style="font-size: 0.78rem; color: #64748b;">Host: {{ r.host_name }}</div>
+                    </div>
+                    <div style="margin-top: auto; display: flex; gap: 8px;">
+                        <a href="{{ url_for('room_scoreboard', room_code=r.room_code) }}" class="btn-nav btn-nav-secondary" style="flex: 1; justify-content: center; font-size: 0.8rem;">
+                            <span>📊</span>
+                            <span>Lihat Skor</span>
+                        </a>
+                        <a href="{{ url_for('room_join_landing', room_code=r.room_code) }}" class="btn-nav btn-nav-primary" style="flex: 1; justify-content: center; font-size: 0.8rem;">
+                            <span>🎮</span>
+                            <span>Gabung</span>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="table-card" style="padding: 40px; text-align: center;">
+                <p style="color: #64748b; margin: 0 0 16px 0;">Belum ada ruang kompetisi yang dibuat.</p>
+                <a href="{{ url_for('multiplayer_hub') }}" class="btn-nav btn-nav-primary">
+                    <span>🚀</span>
+                    <span>Buat Ruang Kompetisi Pertama</span>
+                </a>
+            </div>
+            {% endif %}
+        </section>
+
+    </main>
+
+    <script>
+        function showTab(tab) {
+            const btnSolo = document.getElementById('tabBtnSolo');
+            const btnRooms = document.getElementById('tabBtnRooms');
+            const contentSolo = document.getElementById('tabContentSolo');
+            const contentRooms = document.getElementById('tabContentRooms');
+
+            if (tab === 'solo') {
+                btnSolo.classList.add('active');
+                btnRooms.classList.remove('active');
+                contentSolo.style.display = 'block';
+                contentRooms.style.display = 'none';
+            } else {
+                btnSolo.classList.remove('active');
+                btnRooms.classList.add('active');
+                contentSolo.style.display = 'none';
+                contentRooms.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
+

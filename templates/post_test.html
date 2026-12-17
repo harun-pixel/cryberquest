@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-Test (Tes Akhir) - CyberQuest AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <style>
+        .quiz-container { width: min(840px, 92%); margin: 40px auto 80px; }
+        .quiz-header { text-align: center; margin-bottom: 32px; }
+        .quiz-card { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; padding: 24px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+        .question-number { font-size: 0.8rem; font-weight: 700; color: var(--accent); letter-spacing: 1px; margin-bottom: 6px; }
+        .question-text { font-size: 1.05rem; font-weight: 600; color: #fff; line-height: 1.5; margin-bottom: 16px; }
+        .options-group { display: flex; flex-direction: column; gap: 10px; }
+        .option-item { display: flex; align-items: flex-start; gap: 12px; background: rgba(18, 32, 40, 0.6); border: 1px solid var(--panel-border); border-radius: 8px; padding: 12px 16px; cursor: pointer; transition: all 0.2s; }
+        .option-item:hover { border-color: var(--accent); background: rgba(65, 217, 223, 0.08); }
+        .option-item input[type="radio"] { margin-top: 3px; accent-color: var(--accent); }
+        .option-label { font-size: 0.92rem; color: #d0e4ea; }
+        
+        /* Delta Comparison Box */
+        .comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0; }
+        .compare-card { background: #0c151b; border: 1px solid var(--panel-border); border-radius: 10px; padding: 16px; text-align: center; }
+        .compare-card span { font-size: 0.8rem; color: var(--text-muted); }
+        .compare-card strong { display: block; font-size: 2rem; margin-top: 4px; }
+        .result-box { display: none; background: rgba(61, 220, 132, 0.1); border: 2px solid #3ddc84; border-radius: 14px; padding: 28px; text-align: center; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+    <header class="hud-topbar">
+        <div class="hud-brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="CyberQuest AI Logo" class="brand-logo-img">
+            <h2>CyberQuest AI — Post-Test</h2>
+        </div>
+        <div class="hud-actions">
+            <a href="{{ url_for('school_map') }}" class="btn-secondary">Peta Sekolah</a>
+        </div>
+    </header>
+
+    <main class="quiz-container">
+        <div class="quiz-header">
+            <span class="eyebrow">TAHAP AKHIR: PENGUKURAN HASIL BELAJAR</span>
+            <h2>Tes Akhir (Post-Test) Literasi Keamanan Digital</h2>
+            <p style="color:var(--text-muted); max-width:620px; margin: 8px auto 0;">
+                Setelah menyelidiki 10 kasus insiden siber bersama asisten AI, jawablah kembali 5 pertanyaan instrumen berikut untuk mengukur peningkatan pemahaman Anda.
+            </p>
+        </div>
+
+        <form id="postTestForm" onsubmit="submitPostTest(event)">
+            <!-- 5 Quiz Questions -->
+            {% for q in questions %}
+            <div class="quiz-card">
+                <div class="question-number">PERTANYAAN #{{ loop.index }} DARI {{ questions|length }}</div>
+                <div class="question-text">{{ q.question }}</div>
+                <div class="options-group">
+                    {% for opt in q.options %}
+                    <label class="option-item">
+                        <input type="radio" name="{{ q.id }}" value="{{ opt.id }}" required>
+                        <span class="option-label"><strong>[{{ opt.id }}]</strong> {{ opt.text }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <div style="text-align: center; margin-top: 32px;">
+                <button type="submit" id="btnSubmitPost" class="btn-primary" style="font-size:1.05rem; padding: 12px 32px;">
+                    Kirim Jawaban Post-Test & Lihat Hasil Evaluasi →
+                </button>
+            </div>
+        </form>
+
+        <div id="resultBox" class="result-box">
+            <h3>Evaluasi Peningkatan Pemahaman (Pre-Test vs Post-Test)</h3>
+            <p style="color:var(--text-muted);">Perbandingan skor sebelum dan sesudah bermain CyberQuest AI:</p>
+            
+            <div class="comparison-grid">
+                <div class="compare-card">
+                    <span>Skor Pre-Test (Awal)</span>
+                    <strong style="color:#ffa94d;" id="dispPreScore">--%</strong>
+                </div>
+                <div class="compare-card">
+                    <span>Skor Post-Test (Akhir)</span>
+                    <strong style="color:#3ddc84;" id="dispPostScore">--%</strong>
+                </div>
+                <div class="compare-card">
+                    <span>Peningkatan Literasi (Delta)</span>
+                    <strong style="color:var(--accent);" id="dispDeltaScore">+--%</strong>
+                </div>
+            </div>
+
+            <p style="color:#d0e4ea; margin-bottom: 24px;">
+                Langkah terakhir: Silakan isi formulir umpan balik (feedback) 4 aspek kegiatan PkM untuk membantu kami dan guru mengevaluasi kebermanfaatan pelatihan.
+            </p>
+            <a href="{{ url_for('feedback_page') }}" class="btn-primary" style="font-size: 1.05rem; padding: 12px 30px;">
+                Lanjut ke Formulir Feedback Peserta (Likert 1–4) →
+            </a>
+        </div>
+    </main>
+
+    <script>
+        async function submitPostTest(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmitPost');
+            btn.disabled = true;
+            btn.textContent = 'Menghitung peningkatan...';
+
+            const form = document.getElementById('postTestForm');
+            const formData = new FormData(form);
+            const answers = {};
+            
+            for (let [key, val] of formData.entries()) {
+                if (key.startsWith('q')) {
+                    answers[key] = val;
+                }
+            }
+
+            try {
+                const res = await fetch('/api/post-test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ answers: answers })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    form.style.display = 'none';
+                    const resBox = document.getElementById('resultBox');
+                    resBox.style.display = 'block';
+
+                    document.getElementById('dispPreScore').textContent = data.pre_test_percent + '%';
+                    document.getElementById('dispPostScore').textContent = data.post_test_percent + '%';
+                    const deltaSign = data.delta >= 0 ? '+' : '';
+                    document.getElementById('dispDeltaScore').textContent = deltaSign + data.delta + '%';
+
+                    window.scrollTo({ top: resBox.offsetTop - 80, behavior: 'smooth' });
+                } else {
+                    alert(data.error || 'Terjadi kesalahan pengiriman.');
+                    btn.disabled = false;
+                    btn.textContent = 'Kirim Jawaban Post-Test & Lihat Hasil Evaluasi →';
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Gagal menghubungi server.');
+                btn.disabled = false;
+                btn.textContent = 'Kirim Jawaban Post-Test & Lihat Hasil Evaluasi →';
+            }
+        }
+    </script>
+</body>
+</html>

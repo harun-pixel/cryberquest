@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Budi Santoso",
+    "email": "budi@sekolah.sch.id",
+    "phone": "08123456789",
+    "pre_test_score": 3,
+    "pre_test_percent": 60.0,
+    "game_score": 4,
+    "timestamp": "2026-12-03 12:03:28",
+    "post_test_score": 5,
+    "post_test_percent": 100.0,
+    "likert_edukatif": 4,
+    "likert_objektif": 4,
+    "likert_akuntabel": 4,
+    "likert_transparan": 4,
+    "suggestions": "Tambahkan simulasi serangan phising media sosial."
+  },
+  {
+    "name": "Peserta Pilot A",
+    "email": "pilot.a@sekolah.invalid",
+    "phone": "081234567890",
+    "pre_test_score": 0,
+    "pre_test_percent": 0.0,
+    "game_score": 0,
+    "timestamp": "2026-12-03 12:03:41"
+  },
+  {
+    "post_test_score": 0,
+    "post_test_percent": 0.0,
+    "game_score": 0,
+    "email": "siswa.test@sekolah.invalid",
+    "name": "Siswa Test",
+    "phone": "",
+    "timestamp": "2026-12-03 12:03:41",
+    "likert_edukatif": 4,
+    "likert_objektif": 4,
+    "likert_akuntabel": 4,
+    "likert_transparan": 4,
+    "suggestions": "Game sangat interaktif dan mudah dimengerti.",
+    "pre_test_percent": 40.0
+  }
+]

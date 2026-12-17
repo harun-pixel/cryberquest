@@ -1,0 +1,1239 @@
+[
+  {
+    "case_id": "Q01",
+    "title": "Akun Siswa Diretas",
+    "location": "classroom",
+    "location_name": "Ruang Kelas",
+    "status": "active",
+    "character": {
+      "name": "Andi",
+      "role": "Siswa Kelas X",
+      "dialogue": "Akun LMS siswa digunakan orang lain untuk mengubah dan menghapus tugas. Apa langkah aman yang harus dilakukan?"
+    },
+    "artifact_type": "email",
+    "sender": "Edukasi LMS <no-reply@lms-akun-bantuan.invalid>",
+    "sender_note": "(Domain lms-akun-bantuan.invalid tidak terverifikasi sebagai kanal resmi)",
+    "subject": "Akun Siswa Diretas",
+    "message": "Halo Andi,\n\nLogin baru terdeteksi dari perangkat tak dikenal. Untuk memulihkan nilai, kirim kata sandi melalui tautan ini dalam 30 menit.\n\nhttp://lms-akun-bantuan.invalid/pulihkan\n\nJangan balas pesan ini.",
+    "model_input": "Akun Siswa Diretas. Akun LMS siswa digunakan orang lain untuk mengubah dan menghapus tugas. Pesan dari Edukasi LMS <no-reply@lms-akun-bantuan.invalid> menyertakan http://lms-akun-bantuan.invalid/pulihkan.",
+    "evidence_options": [
+      {
+        "id": "E1",
+        "label": "Alamat/domain pengirim tidak sesuai kanal resmi",
+        "detail": "Pengirim memakai domain lms-akun-bantuan.invalid, bukan domain resmi institusi."
+      },
+      {
+        "id": "E2",
+        "label": "Permintaan data sensitif atau tindakan berisiko",
+        "detail": "Pesan meminta kredensial, data pribadi, pembayaran, atau menjalankan tindakan berbahaya."
+      },
+      {
+        "id": "E3",
+        "label": "Tautan/akses meminta kredensial melalui sumber tak terverifikasi",
+        "detail": "Tautan menggunakan domain yang tidak terverifikasi."
+      },
+      {
+        "id": "E4",
+        "label": "Anomali teknis yang dapat dibuktikan",
+        "detail": "Log akses, perangkat asing, waktu login, atau metadata teknis menunjukkan aktivitas tidak dikenal. Tekanan bahasa saja bukan E4."
+      },
+      {
+        "id": "E5",
+        "label": "Teknik manipulasi psikologis (urgency, ancaman, atau authority)",
+        "detail": "Pesan menggunakan tekanan waktu, ancaman konsekuensi, atau klaim otoritas untuk memaksa keputusan cepat."
+      }
+    ],
+    "evidence_key": [
+      "E1",
+      "E2",
+      "E3",
+      "E5"
+    ],
+    "action_options": [
+      {
+        "id": "A",
+        "label": "Periksa perangkat dan sesi login LMS. Jangan bagikan kata sandi.",
+        "description": "Simpan bukti, hentikan interaksi berisiko, lalu konfirmasi melalui petugas atau kanal resmi."
+      },
+      {
+        "id": "B",
+        "label": "Ikuti instruksi dan buka tautan",
+        "description": "Lakukan instruksi segera agar masalah cepat selesai."
+      },
+      {
+        "id": "C",
+        "label": "Hapus pesan tanpa melapor",
+        "description": "Hapus pesan dan lanjutkan aktivitas seperti biasa."
+      }
+    ],
+    "action_key": "A",
+    "reasoning_rubric": [
+      "Mengidentifikasi sumber atau domain yang tidak resmi",
+      "Menjelaskan risiko terhadap data, perangkat, jaringan, atau transaksi ruangan",
+      "Memilih verifikasi dan pelaporan melalui kanal resmi"
+    ],
+    "consequence": {
+      "A": {
+        "title": "Insiden Ditangani dengan Aman",
+        "impact": "Bukti disimpan dan insiden diteruskan ke penanggung jawab resmi sebelum dampak meluas.",
+        "is_safe": true
+      },
+      "B": {
+        "title": "Risiko Keamanan Terjadi",
+        "impact": "Akun, data, perangkat, transaksi, atau jaringan ruangan berisiko diambil alih pelaku.",
+        "is_safe": false
+      },
+      "C": {
+        "title": "Ancaman Belum Ditangani",
+        "impact": "Pesan dihapus tanpa pelaporan sehingga pengguna lain masih berisiko terdampak.",
+        "is_safe": false
+      }
+    },
+    "learning": {
+      "mistakes_to_learn": "Memercayai instruksi digital tanpa memeriksa sumber dan dampaknya pada fungsi ruangan.",
+      "key_rules": [
+        "Verifikasi instruksi melalui kanal resmi yang sudah dikenal.",
+        "Jangan bagikan kredensial, data pribadi, atau PIN melalui tautan dari pesan.",
+        "Simpan bukti dan laporkan insiden kepada penanggung jawab ruangan."
+      ]
+    },
+    "bkt_enabled": true,
+    "skill_mapping": {
+      "E1": [
+        "sender_verification"
+      ],
+      "E3": [
+        "url_verification"
+      ],
+      "E5": [
+        "social_engineering"
+      ]
+    },
+    "skills_tested": [
+      "sender_verification",
+      "url_verification",
+      "social_engineering",
+      "safe_decision"
+    ]
+  },
+  {
+    "case_id": "Q02",
+    "title": "Serangan Malware di Lab",
+    "location": "computer_lab",
+    "location_name": "Laboratorium Komputer",
+    "status": "active",
+    "character": {
+      "name": "Raka",
+      "role": "Teknisi Lab Komputer",
+      "dialogue": "Lima komputer menampilkan pesan tebusan setelah aplikasi dari situs tidak dikenal dijalankan. Apa langkah aman yang harus dilakukan?"
+    },
+    "artifact_type": "email",
+    "sender": "Dukungan Sistem <support@restore-files.invalid>",
+    "sender_note": "(Domain pemulihan-file.invalid tidak terverifikasi sebagai kanal resmi)",
+    "subject": "Serangan Malware di Lab",
+    "message": "Halo Raka,\n\nFile Anda telah dienkripsi. Unduh alat pemulihan dan jalankan sebagai administrator. Pembayaran diperlukan untuk membuka file.\n\nhttp://restore-files.invalid/unlock.exe\n\nJangan balas pesan ini.",
+    "model_input": "Serangan Malware di Lab. Lima komputer menampilkan pesan tebusan setelah aplikasi dari situs tidak dikenal dijalankan. Pesan dari Dukungan Sistem <support@restore-files.invalid> menyertakan http://restore-files.invalid/unlock.exe.",
+    "evidence_options": [
+      {
+        "id": "E1",
+        "label": "Alamat/domain pengirim tidak sesuai kanal resmi",
+        "detail": "Pengirim memakai domain pemulihan-file.invalid, bukan domain resmi institusi."
+      },
+      {
+        "id": "E2",
+        "label": "Permintaan data sensitif atau tindakan berisiko",
+        "detail": "Pesan meminta kredensial, data pribadi, pembayaran, atau menjalankan tindakan berbahaya."
+      },
+      {
+        "id": "E3",
+        "label": "Tautan/akses meminta kredensial melalui sumber tak terverifikasi",
+        "detail": "Tautan menggunakan domain yang tidak terverifikasi."
+      },
+      {
+        "id": "E4",
+        "label": "Anomali teknis yang dapat dibuktikan",
+        "detail": "Log akses, perangkat asing, waktu login, atau metadata teknis menunjukkan aktivitas tidak dikenal. Tekanan bahasa saja bukan E4."
+      },
+      {
+        "id": "E5",
+        "label": "Teknik manipulasi psikologis (urgency, ancaman, atau authority)",
+        "detail": "Pesan menggunakan tekanan waktu, ancaman konsekuensi, atau klaim otoritas untuk memaksa keputusan cepat."
+      }
+    ],
+    "evidence_key": [
+      "E1",
+      "E2",
+      "E3",
+      "E5"
+    ],
+    "action_options": [
+      {
+        "id": "A",
+        "label": "Isolasi komputer terdampak, laporkan ke teknisi, dan jangan jalankan file pemulihan asing.",
+        "description": "Simpan bukti, hentikan interaksi berisiko, lalu konfirmasi melalui petugas atau kanal resmi."
+      },
+      {
+        "id": "B",
+        "label": "Ikuti instruksi dan buka tautan",
+        "description": "Lakukan instruksi segera agar masalah cepat selesai."
+      },
+      {
+        "id": "C",
+        "label": "Hapus pesan tanpa melapor",
+        "description": "Hapus pesan dan lanjutkan aktivitas seperti biasa."
+      }
+    ],
+    "action_key": "A",
+    "reasoning_rubric": [
+      "Mengidentifikasi sumber atau domain yang tidak resmi",
+      "Menjelaskan risiko terhadap data, perangkat, jaringan, atau transaksi ruangan",
+      "Memilih verifikasi dan pelaporan melalui kanal resmi"
+    ],
+    "consequence": {
+      "A": {
+        "title": "Insiden Ditangani dengan Aman",
+        "impact": "Bukti disimpan dan insiden diteruskan ke penanggung jawab resmi sebelum dampak meluas.",
+        "is_safe": true
+      },
+      "B": {
+        "title": "Risiko Keamanan Terjadi",
+        "impact": "Akun, data, perangkat, transaksi, atau jaringan ruangan berisiko diambil alih pelaku.",
+        "is_safe": false
+      },
+      "C": {
+        "title": "Ancaman Belum Ditangani",
+        "impact": "Pesan dihapus tanpa pelaporan sehingga pengguna lain masih berisiko terdampak.",
+        "is_safe": false
+      }
+    },
+    "learning": {
+      "mistakes_to_learn": "Memercayai instruksi digital tanpa memeriksa sumber dan dampaknya pada fungsi ruangan.",
+      "key_rules": [
+        "Verifikasi instruksi melalui kanal resmi yang sudah dikenal.",
+        "Jangan bagikan kredensial, data pribadi, atau PIN melalui tautan dari pesan.",
+        "Simpan bukti dan laporkan insiden kepada penanggung jawab ruangan."
+      ]
+    },
+    "bkt_enabled": true,
+    "skill_mapping": {
+      "E1": [
+        "sender_verification"
+      ],
+      "E3": [
+        "url_verification"
+      ],
+      "E5": [
+        "social_engineering"
+      ]
+    },
+    "skills_tested": [
+      "sender_verification",
+      "url_verification",
+      "social_engineering",
+      "safe_decision"
+    ]
+  },
+  {
+    "case_id": "Q03",
+    "title": "Data Penelitian Bocor",
+    "location": "science_lab",
+    "location_name": "Lab IPA",
+    "status": "active",
+    "character": {
+      "name": "Nadia",
+      "role": "Asisten Praktikum IPA (Kelas XI)",
+      "dialogue": "Laporan eksperimen kelompok kami tersebar. Saya hanya membagikannya ke guru, tetapi log menunjukkan folder sempat terbuka untuk siapa saja. Bisa bantu lacak apa yang terjadi?"
+    },
+    "artifact_type": "document",
+    "sender": "Arsip Praktikum Digital · Folder Hasil Penelitian IPA",
+    "sender_note": "Folder laporan penelitian sempat disetel “Siapa pun yang memiliki tautan dapat melihat”. Ada akses tidak dikenal.",
+    "subject": "Laporan Eksperimen IPA — Riwayat Akses Berkas",
+    "message": "BERKAS: Hasil_Eksperimen_Kimia_Kelas_XI.pdf\nPEMILIK: Tim Praktikum IPA\n\nRiwayat berbagi:\n08.12 — Nadia membagikan tautan kepada guru pembimbing.\n08.19 — Izin folder berubah menjadi “Siapa pun dapat melihat”.\n08.23 — Berkas diunduh dari perangkat yang tidak dikenal.\n\nObjek terkait: komputer guru, folder cloud, dan catatan akses pada meja praktikum.",
+    "model_input": "Log dokumen penelitian IPA menunjukkan izin berbagi berubah ke publik dan file diunduh perangkat asing.",
+    "evidence_options": [
+      {
+        "id": "E1",
+        "label": "Izin folder berubah menjadi akses publik",
+        "detail": "Periksa siapa yang mengubah izin dan apakah perubahan itu memang diminta."
+      },
+      {
+        "id": "E2",
+        "label": "Unduhan dari perangkat yang tidak dikenal",
+        "detail": "Cocokkan waktu unduhan dengan daftar perangkat dan pengguna yang sah."
+      },
+      {
+        "id": "E3",
+        "label": "Urutan waktu berbagi dan perubahan izin",
+        "detail": "Bandingkan riwayat 08.12, 08.19, dan 08.23 untuk menyusun kronologi."
+      },
+      {
+        "id": "E4",
+        "label": "Akun atau sesi yang melakukan perubahan",
+        "detail": "Verifikasi sesi pada akun pemilik sebelum menyimpulkan siapa pelakunya."
+      },
+      {
+        "id": "E5",
+        "label": "Teknik manipulasi psikologis (urgency, ancaman, atau authority)",
+        "detail": "Pesan menggunakan tekanan waktu, ancaman konsekuensi, atau klaim otoritas untuk memaksa keputusan cepat."
+      }
+    ],
+    "evidence_key": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "action_options": [
+      {
+        "id": "A",
+        "label": "Batasi akses berkas penelitian dan verifikasi log berbagi melalui guru IPA/admin IT.",
+        "description": "Simpan bukti, hentikan interaksi berisiko, lalu konfirmasi melalui petugas atau kanal resmi."
+      },
+      {
+        "id": "B",
+        "label": "Ikuti instruksi dan buka tautan",
+        "description": "Lakukan instruksi segera agar masalah cepat selesai."
+      },
+      {
+        "id": "C",
+        "label": "Hapus pesan tanpa melapor",
+        "description": "Hapus pesan dan lanjutkan aktivitas seperti biasa."
+      }
+    ],
+    "action_key": "A",
+    "reasoning_rubric": [
+      "Mengidentifikasi sumber atau domain yang tidak resmi",
+      "Menjelaskan risiko terhadap data, perangkat, jaringan, atau transaksi ruangan",
+      "Memilih verifikasi dan pelaporan melalui kanal resmi"
+    ],
+    "consequence": {
+      "A": {
+        "title": "Insiden Ditangani dengan Aman",
+        "impact": "Bukti disimpan dan insiden diteruskan ke penanggung jawab resmi sebelum dampak meluas.",
+        "is_safe": true
+      },
+      "B": {
+        "title": "Risiko Keamanan Terjadi",
+        "impact": "Akun, data, perangkat, transaksi, atau jaringan ruangan berisiko diambil alih pelaku.",
+        "is_safe": false
+      },
+      "C": {
+        "title": "Ancaman Belum Ditangani",
+        "impact": "Pesan dihapus tanpa pelaporan sehingga pengguna lain masih berisiko terdampak.",
+        "is_safe": false
+      }
+    },
+    "learning": {
+      "mistakes_to_learn": "Memercayai instruksi digital tanpa memeriksa sumber dan dampaknya pada fungsi ruangan.",
+      "key_rules": [
+        "Verifikasi instruksi melalui kanal resmi yang sudah dikenal.",
+        "Jangan bagikan kredensial, data pribadi, atau PIN melalui tautan dari pesan.",
+        "Simpan bukti dan laporkan insiden kepada penanggung jawab ruangan."
+      ]
+    },
+    "bkt_enabled": false,
+    "skill_mapping": {},
+    "skills_tested": []
+  },
+  {
+    "case_id": "Q04",
+    "title": "Pencurian Data Anggota",
+    "location": "library",
+    "location_name": "Perpustakaan",
+    "status": "active",
+    "character": {
+      "name": "Budi",
+      "role": "Pustakawan",
+      "dialogue": "Database anggota diduga diakses pihak tak dikenal; akun admin dipakai bersama dengan kata sandi lemah. Apa langkah aman yang harus dilakukan?"
+    },
+    "artifact_type": "email",
+    "sender": "Layanan Katalog <security@library-secure.invalid>",
+    "sender_note": "(Domain library-secure.invalid tidak terverifikasi sebagai kanal resmi)",
+    "subject": "Pencurian Data Anggota",
+    "message": "Halo Budi,\n\nAkun perpustakaan perlu sinkronisasi. Masukkan akun administrator agar data anggota tidak dikunci.\n\nhttp://library-secure.invalid/sync\n\nJangan balas pesan ini.",
+    "model_input": "Pencurian Data Anggota. Database anggota diduga diakses pihak tak dikenal; akun admin dipakai bersama dengan kata sandi lemah. Pesan dari Layanan Katalog <security@library-secure.invalid> menyertakan http://library-secure.invalid/sync.",
+    "evidence_options": [
+      {
+        "id": "E1",
+        "label": "Alamat/domain pengirim tidak sesuai kanal resmi",
+        "detail": "Pengirim memakai domain library-secure.invalid, bukan domain resmi institusi."
+      },
+      {
+        "id": "E2",
+        "label": "Permintaan akun administrator atau tindakan berisiko",
+        "detail": "Pesan meminta memasukkan akun administrator ke formulir eksternal. Artefak tidak menyebut permintaan password secara eksplisit."
+      },
+      {
+        "id": "E3",
+        "label": "Tautan/akses meminta kredensial melalui sumber tak terverifikasi",
+        "detail": "Tautan menggunakan domain yang tidak terverifikasi."
+      },
+      {
+        "id": "E4",
+        "label": "Anomali teknis yang dapat dibuktikan",
+        "detail": "Log akses, perangkat asing, waktu login, atau metadata teknis menunjukkan aktivitas tidak dikenal. Tekanan bahasa saja bukan E4."
+      },
+      {
+        "id": "E5",
+        "label": "Teknik manipulasi psikologis (urgency, ancaman, atau authority)",
+        "detail": "Pesan menggunakan tekanan waktu, ancaman konsekuensi, atau klaim otoritas untuk memaksa keputusan cepat."
+      }
+    ],
+    "evidence_key": [
+      "E1",
+      "E2",
+      "E3",
+      "E5"
+    ],
+    "action_options": [
+      {
+        "id": "A",
+        "label": "Amankan akun admin, cabut sesi asing, dan batasi akses database anggota.",
+        "description": "Simpan bukti, hentikan interaksi berisiko, lalu konfirmasi melalui petugas atau kanal resmi."
+      },
+      {
+        "id": "B",
+        "label": "Ikuti instruksi dan buka tautan",
+        "description": "Lakukan instruksi segera agar masalah cepat selesai."
+      },
+      {
+        "id": "C",
+        "label": "Hapus pesan tanpa melapor",
+        "description": "Hapus pesan dan lanjutkan aktivitas seperti biasa."
+      }
+    ],
+    "action_key": "A",
+    "reasoning_rubric": [
+      "Mengidentifikasi sumber atau domain yang tidak resmi",
+      "Menjelaskan risiko terhadap data, perangkat, jaringan, atau transaksi ruangan",
+      "Memilih verifikasi dan pelaporan melalui kanal resmi"
+    ],
+    "consequence": {
+      "A": {
+        "title": "Insiden Ditangani dengan Aman",
+        "impact": "Bukti disimpan dan insiden diteruskan ke penanggung jawab resmi sebelum dampak meluas.",
+        "is_safe": true
+      },
+      "B": {
+        "title": "Risiko Keamanan Terjadi",
+        "impact": "Akun, data, perangkat, transaksi, atau jaringan ruangan berisiko diambil alih pelaku.",
+        "is_safe": false
+      },
+      "C": {
+        "title": "Ancaman Belum Ditangani",
+        "impact": "Pesan dihapus tanpa pelaporan sehingga pengguna lain masih berisiko terdampak.",
+        "is_safe": false
+      }
+    },
+    "learning": {
+      "mistakes_to_learn": "Memercayai instruksi digital tanpa memeriksa sumber dan dampaknya pada fungsi ruangan.",
+      "key_rules": [
+        "Verifikasi instruksi melalui kanal resmi yang sudah dikenal.",
+        "Jangan bagikan kredensial, data pribadi, atau PIN melalui tautan dari pesan.",
+        "Simpan bukti dan laporkan insiden kepada penanggung jawab ruangan."
+      ]
+    },
+    "bkt_enabled": true,
+    "skill_mapping": {
+      "E1": [
+        "sender_verification"
+      ],
+      "E3": [
+        "url_verification"
+      ]
+    },
+    "skills_tested": [
+      "sender_verification",
+      "url_verification",
+      "safe_decision"
+    ]
+  },
+  {
+    "case_id": "Q05",
+    "title": "Penipuan Beasiswa Digital",
+    "location": "principal_office",
+    "location_name": "Ruang Administrasi",
+    "status": "active",
+    "character": {
+      "name": "Pak Danu",
+      "role": "Staf Administrasi",
+      "dialogue": "Staf menerima email beasiswa palsu yang meminta data login dan kata sandi akun sekolah. Apa langkah aman yang harus dilakukan?"
+    },
+    "artifact_type": "email",
+    "sender": "Panitia Beasiswa <info@beasiswa-sekolah.org>",
+    "sender_note": "(Domain beasiswa-sekolah.org tidak terverifikasi sebagai kanal resmi)",
+    "subject": "Penipuan Beasiswa Digital",
+    "message": "Halo Pak Danu,\n\nAnda lolos seleksi awal. Verifikasi akun dalam 2 jam atau beasiswa dibatalkan. Masukkan password melalui tautan.\n\nhttp://verifikasi-sekolah.freehost.com\n\nJangan balas pesan ini.",
+    "model_input": "Penipuan Beasiswa Digital. Staf menerima email beasiswa palsu yang meminta data login dan kata sandi akun sekolah. Pesan dari Panitia Beasiswa <info@beasiswa-sekolah.org> menyertakan http://verifikasi-sekolah.freehost.com.",
+    "evidence_options": [
+      {
+        "id": "E1",
+        "label": "Alamat/domain pengirim tidak sesuai kanal resmi",
+        "detail": "Pengirim memakai domain beasiswa-sekolah.org, bukan domain resmi institusi."
+      },
+      {
+        "id": "E2",
+        "label": "Permintaan data sensitif atau tindakan berisiko",
+        "detail": "Pesan meminta kredensial, data pribadi, pembayaran, atau menjalankan tindakan berbahaya."
+      },
+      {
+        "id": "E3",
+        "label": "Tautan/akses meminta kredensial melalui sumber tak terverifikasi",
+        "detail": "Tautan menggunakan domain yang tidak terverifikasi."
+      },
+      {
+        "id": "E4",
+        "label": "Tekanan/indikator teknis yang tidak wajar",
+        "detail": "Pesan menciptakan tekanan atau menunjukkan anomali akses yang harus dikonfirmasi."
+      },
+      {
+        "id": "E5",
+        "label": "Teknik manipulasi psikologis (urgency, ancaman, atau authority)",
+        "detail": "Pesan menggunakan tekanan waktu, ancaman konsekuensi, atau klaim otoritas untuk memaksa keputusan cepat."
+      }
+    ],
+    "evidence_key": [
+      "E1",
+      "E2",
+      "E3",
+      "E5"
+    ],
+    "action_options": [
+      {
+        "id": "A",
+        "label": "Periksa domain, jangan kirim kredensial, dan konfirmasi ke instansi lewat kanal resmi.",
+        "description": "Simpan bukti, hentikan interaksi berisiko, lalu konfirmasi melalui petugas atau kanal resmi."
+      },
+      {
+        "id": "B",
+        "label": "Ikuti instruksi dan buka tautan",
+        "description": "Lakukan instruksi segera agar masalah cepat selesai."
+      },
+      {
+        "id": "C",
+        "label": "Hapus pesan tanpa melapor",
+        "description": "Hapus pesan dan lanjutkan aktivitas seperti biasa."
+      }
+    ],
+    "action_key": "A",
+    "reasoning_rubric": [
+      "Mengidentifikasi sumber atau domain yang tidak resmi",
+      "Menjelaskan risiko terhadap data, perangkat, jaringan, atau transaksi ruangan",
+      "Memilih verifikasi dan pelaporan melalui kanal resmi"
+    ],
+    "consequence": {
+      "A": {
+        "title": "Insiden Ditangani dengan Aman",
+        "impact": "Bukti disimpan dan insiden diteruskan ke penanggung jawab resmi sebelum dampak meluas.",
+        "is_safe": true
+      },
+      "B": {
+        "title": "Risiko Keamanan Terjadi",
+        "impact": "Akun, data, perangkat, transaksi, atau jaringan ruangan berisiko diambil alih pelaku.",
+        "is_safe": false
+      },
+      "C": {
+        "title": "Ancaman Belum Ditangani",
+        "impact": "Pesan dihapus tanpa pelaporan sehingga pengguna lain masih berisiko terdampak.",
+        "is_safe": false
+      }
+    },
+    "learning": {
+      "mistakes_to_learn": "Memercayai instruksi digital tanpa memeriksa sumber dan dampaknya pada fungsi ruangan.",
+      "key_rules": [
+        "Verifikasi instruksi melalui kanal resmi yang sudah dikenal.",
+        "Jangan bagikan kredensial, data pribadi, atau PIN melalui tautan dari pesan.",
+        "Simpan bukti dan laporkan insiden kepada penanggung jawab ruangan."
+      ]
+    },
+    "bkt_enabled": true,
+    "skill_mapping": {
+      "E1": [
+        "sender_verification"
+      ],
+      "E3": [
+        "url_verification"
+      ],
+      "E5": [
+        "social_engineering"
+      ]
+    },
+    "skills_tested": [
+      "sender_verification",
+      "url_verification",
+      "social_engineering",
+      "safe_decision"
+    ]
+  },
+  {
+    "case_id": "Q06",
+    "title": "Kebocoran Data Konseling",
+    "location": "counseling",
+    "location_name": "Ruang BK",
+    "status": "active",
+    "character": {
+      "name": "Siti",
+      "role": "Guru BK",
+      "dialogue": "Dokumen konseling tersebar karena folder cloud dapat diakses siapa pun melalui tautan publik. Apa langkah aman yang harus dilakukan?"
+    },
+    "artifact_type": "email",
+    "sender": "Cloud Support <help@cloud-share-public.invalid>",
+    "sender_note": "(Domain cloud-share-public.invalid tidak terverifikasi sebagai kanal resmi)",
+    "subject": "Kebocoran Data Konseling",
+    "message": "Halo Siti,\n\nFolder konseling dibagikan publik. Masuk untuk melihat siapa yang mengakses dan menghapus salinan.\n\nhttp://cloud-share-public.invalid/access\n\nJangan balas pesan ini.",
+    "model_input": "Kebocoran Data Konseling. Dokumen konseling tersebar karena folder cloud dapat diakses siapa pun melalui tautan publik. Pesan dari Cloud Support <help@cloud-share-public.invalid> menyertakan http://cloud-share-public.invalid/access.",
+    "evidence_options": [
+      {
+        "id": "E1",
+        "label": "Alamat/domain pengirim tidak sesuai kanal resmi",
+        "detail": "Pengirim memakai domain cloud-share-public.invalid, bukan domain resmi institusi."
+      },
+      {
+        "id": "E2",
+        "label": "Permintaan data sensitif atau tindakan berisiko",
+        "detail": "Pesan meminta kredensial, data pribadi, pembayaran, atau menjalankan tindakan berbahaya."
+      },
+      {
+        "id": "E3",
+        "label": "Tautan/akses meminta kredensial melalui sumber tak terverifikasi",
+        "detail": "Tautan menggunakan domain yang tidak terverifikasi."
+      },
+      {
+        "id": "E4",
+        "label": "Tekanan/indikator teknis yang tidak wajar",
+        "detail": "Pesan menciptakan tekanan atau menunjukkan anomali akses yang harus dikonfirmasi."
+      },
+      {
+        "id": "E5",
+        "label": "Teknik manipulasi psikologis (urgency, ancaman, atau authority)",
+        "detail": "Pesan menggunakan tekanan waktu, ancaman konsekuensi, atau klaim otoritas untuk memaksa keputusan cepat."
+      }
+    ],
+    "evidence_key": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "action_options": [
+      {
+        "id": "A",
+        "label": "Cabut tautan publik, tinjau log akses, dan laporkan insiden tanpa menyebarkan dokumen sensitif.",
+        "description": "Simpan bukti, hentikan interaksi berisiko, lalu konfirmasi melalui petugas atau kanal resmi."
+      },
+      {
+        "id": "B",
+        "label": "Ikuti instruksi dan buka tautan",
+        "description": "Lakukan instruksi segera agar masalah cepat selesai."
+      },
+      {
+        "id": "C",
+        "label": "Hapus pesan tanpa melapor",
+        "description": "Hapus pesan dan lanjutkan aktivitas seperti biasa."
+      }
+    ],
+    "action_key": "A",
+    "reasoning_rubric": [
+      "Mengidentifikasi sumber atau domain yang tidak resmi",
+      "Menjelaskan risiko terhadap data, perangkat, jaringan, atau transaksi ruangan",
+      "Memilih verifikasi dan pelaporan melalui kanal resmi"
+    ],
+    "consequence": {
+      "A": {
+        "title": "Insiden Ditangani dengan Aman",
+        "impact": "Bukti disimpan dan insiden diteruskan ke penanggung jawab resmi sebelum dampak meluas.",
+        "is_safe": true
+      },
+      "B": {
+        "title": "Risiko Keamanan Terjadi",
+        "impact": "Akun, data, perangkat, transaksi, atau jaringan ruangan berisiko diambil alih pelaku.",
+        "is_safe": false
+      },
+      "C": {
+        "title": "Ancaman Belum Ditangani",
+        "impact": "Pesan dihapus tanpa pelaporan sehingga pengguna lain masih berisiko terdampak.",
+        "is_safe": false
+      }
+    },
+    "learning": {
+      "mistakes_to_learn": "Memercayai instruksi digital tanpa memeriksa sumber dan dampaknya pada fungsi ruangan.",
+      "key_rules": [
+        "Verifikasi instruksi melalui kanal resmi yang sudah dikenal.",
+        "Jangan bagikan kredensial, data pribadi, atau PIN melalui tautan dari pesan.",
+        "Simpan bukti dan laporkan insiden kepada penanggung jawab ruangan."
+      ]
+    },
+    "bkt_enabled": true,
+    "skill_mapping": {
+      "E1": [
+        "sender_verification"
+      ],
+      "E3": [
+        "url_verification"
+      ]
+    },
+    "skills_tested": [
+      "sender_verification",
+      "url_verification",
+      "safe_decision"
+    ]
+  },
+  {
+    "case_id": "Q07",
+    "title": "Pemalsuan Data Kesehatan",
+    "location": "sickbay",
+    "location_name": "UKS",
+    "status": "active",
+    "character": {
+      "name": "Mira",
+      "role": "Petugas UKS",
+      "dialogue": "Data kesehatan siswa berubah tanpa izin pada akun bersama petugas UKS. Apa langkah aman yang harus dilakukan?"
+    },
+    "artifact_type": "email",
+    "sender": "Pembaruan Data <admin@health-record-fix.invalid>",
+    "sender_note": "(Domain health-record-fix.invalid tidak terverifikasi sebagai kanal resmi)",
+    "subject": "Pemalsuan Data Kesehatan",
+    "message": "Halo Mira,\n\nData kesehatan perlu diperbarui. Kirim kredensial akun UKS dan file pasien untuk memulihkan data.\n\nhttp://health-record-fix.invalid/update\n\nJangan balas pesan ini.",
+    "model_input": "Pemalsuan Data Kesehatan. Data kesehatan siswa berubah tanpa izin pada akun bersama petugas UKS. Pesan dari Pembaruan Data <admin@health-record-fix.invalid> menyertakan http://health-record-fix.invalid/update.",
+    "evidence_options": [
+      {
+        "id": "E1",
+        "label": "Alamat/domain pengirim tidak sesuai kanal resmi",
+        "detail": "Pengirim memakai domain health-record-fix.invalid, bukan domain resmi institusi."
+      },
+      {
+        "id": "E2",
+        "label": "Permintaan data sensitif atau tindakan berisiko",
+        "detail": "Pesan meminta kredensial, data pribadi, pembayaran, atau menjalankan tindakan berbahaya."
+      },
+      {
+        "id": "E3",
+        "label": "Tautan/akses meminta kredensial melalui sumber tak terverifikasi",
+        "detail": "Tautan menggunakan domain yang tidak terverifikasi."
+      },
+      {
+        "id": "E4",
+        "label": "Tekanan/indikator teknis yang tidak wajar",
+        "detail": "Pesan menciptakan tekanan atau menunjukkan anomali akses yang harus dikonfirmasi."
+      },
+      {
+        "id": "E5",
+        "label": "Teknik manipulasi psikologis (urgency, ancaman, atau authority)",
+        "detail": "Pesan menggunakan tekanan waktu, ancaman konsekuensi, atau klaim otoritas untuk memaksa keputusan cepat."
+      }
+    ],
+    "evidence_key": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "action_options": [
+      {
+        "id": "A",
+        "label": "Hentikan penggunaan akun bersama, amankan log, dan laporkan perubahan ke pengelola resmi.",
+        "description": "Simpan bukti, hentikan interaksi berisiko, lalu konfirmasi melalui petugas atau kanal resmi."
+      },
+      {
+        "id": "B",
+        "label": "Ikuti instruksi dan buka tautan",
+        "description": "Lakukan instruksi segera agar masalah cepat selesai."
+      },
+      {
+        "id": "C",
+        "label": "Hapus pesan tanpa melapor",
+        "description": "Hapus pesan dan lanjutkan aktivitas seperti biasa."
+      }
+    ],
+    "action_key": "A",
+    "reasoning_rubric": [
+      "Mengidentifikasi sumber atau domain yang tidak resmi",
+      "Menjelaskan risiko terhadap data, perangkat, jaringan, atau transaksi ruangan",
+      "Memilih verifikasi dan pelaporan melalui kanal resmi"
+    ],
+    "consequence": {
+      "A": {
+        "title": "Insiden Ditangani dengan Aman",
+        "impact": "Bukti disimpan dan insiden diteruskan ke penanggung jawab resmi sebelum dampak meluas.",
+        "is_safe": true
+      },
+      "B": {
+        "title": "Risiko Keamanan Terjadi",
+        "impact": "Akun, data, perangkat, transaksi, atau jaringan ruangan berisiko diambil alih pelaku.",
+        "is_safe": false
+      },
+      "C": {
+        "title": "Ancaman Belum Ditangani",
+        "impact": "Pesan dihapus tanpa pelaporan sehingga pengguna lain masih berisiko terdampak.",
+        "is_safe": false
+      }
+    },
+    "learning": {
+      "mistakes_to_learn": "Memercayai instruksi digital tanpa memeriksa sumber dan dampaknya pada fungsi ruangan.",
+      "key_rules": [
+        "Verifikasi instruksi melalui kanal resmi yang sudah dikenal.",
+        "Jangan bagikan kredensial, data pribadi, atau PIN melalui tautan dari pesan.",
+        "Simpan bukti dan laporkan insiden kepada penanggung jawab ruangan."
+      ]
+    },
+    "bkt_enabled": true,
+    "skill_mapping": {
+      "E1": [
+        "sender_verification"
+      ],
+      "E3": [
+        "url_verification"
+      ]
+    },
+    "skills_tested": [
+      "sender_verification",
+      "url_verification",
+      "safe_decision"
+    ]
+  },
+  {
+    "case_id": "Q08",
+    "title": "Pembobolan Sistem Parkir",
+    "location": "parking",
+    "location_name": "Area Parkir",
+    "status": "active",
+    "character": {
+      "name": "Petugas Parkir",
+      "role": "Petugas Parkir",
+      "dialogue": "Sistem akses digital menolak kartu sah dan mencatat kendaraan tak dikenal masuk. Apa langkah aman yang harus dilakukan?"
+    },
+    "artifact_type": "email",
+    "sender": "IoT Gate Support <iot@campus-gate-cloud.invalid>",
+    "sender_note": "(Domain campus-gate-cloud.invalid tidak terverifikasi sebagai kanal resmi)",
+    "subject": "Pembobolan Sistem Parkir",
+    "message": "Halo Petugas Parkir,\n\nKontroler parkir perlu pembaruan. Gunakan kata sandi teknisi pada portal berikut untuk mengaktifkan palang.\n\nhttp://campus-gate-cloud.invalid/controller\n\nJangan balas pesan ini.",
+    "model_input": "Pembobolan Sistem Parkir. Sistem akses digital menolak kartu sah dan mencatat kendaraan tak dikenal masuk. Pesan dari IoT Gate Support <iot@campus-gate-cloud.invalid> menyertakan http://campus-gate-cloud.invalid/controller.",
+    "evidence_options": [
+      {
+        "id": "E1",
+        "label": "Alamat/domain pengirim tidak sesuai kanal resmi",
+        "detail": "Pengirim memakai domain campus-gate-cloud.invalid, bukan domain resmi institusi."
+      },
+      {
+        "id": "E2",
+        "label": "Permintaan data sensitif atau tindakan berisiko",
+        "detail": "Pesan meminta kredensial, data pribadi, pembayaran, atau menjalankan tindakan berbahaya."
+      },
+      {
+        "id": "E3",
+        "label": "Tautan/akses meminta kredensial melalui sumber tak terverifikasi",
+        "detail": "Tautan menggunakan domain yang tidak terverifikasi."
+      },
+      {
+        "id": "E4",
+        "label": "Tekanan/indikator teknis yang tidak wajar",
+        "detail": "Pesan menciptakan tekanan atau menunjukkan anomali akses yang harus dikonfirmasi."
+      },
+      {
+        "id": "E5",
+        "label": "Teknik manipulasi psikologis (urgency, ancaman, atau authority)",
+        "detail": "Pesan menggunakan tekanan waktu, ancaman konsekuensi, atau klaim otoritas untuk memaksa keputusan cepat."
+      }
+    ],
+    "evidence_key": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "action_options": [
+      {
+        "id": "A",
+        "label": "Jangan gunakan tautan asing; amankan kontroler IoT dan verifikasi akses melalui petugas resmi.",
+        "description": "Simpan bukti, hentikan interaksi berisiko, lalu konfirmasi melalui petugas atau kanal resmi."
+      },
+      {
+        "id": "B",
+        "label": "Ikuti instruksi dan buka tautan",
+        "description": "Lakukan instruksi segera agar masalah cepat selesai."
+      },
+      {
+        "id": "C",
+        "label": "Hapus pesan tanpa melapor",
+        "description": "Hapus pesan dan lanjutkan aktivitas seperti biasa."
+      }
+    ],
+    "action_key": "A",
+    "reasoning_rubric": [
+      "Mengidentifikasi sumber atau domain yang tidak resmi",
+      "Menjelaskan risiko terhadap data, perangkat, jaringan, atau transaksi ruangan",
+      "Memilih verifikasi dan pelaporan melalui kanal resmi"
+    ],
+    "consequence": {
+      "A": {
+        "title": "Insiden Ditangani dengan Aman",
+        "impact": "Bukti disimpan dan insiden diteruskan ke penanggung jawab resmi sebelum dampak meluas.",
+        "is_safe": true
+      },
+      "B": {
+        "title": "Risiko Keamanan Terjadi",
+        "impact": "Akun, data, perangkat, transaksi, atau jaringan ruangan berisiko diambil alih pelaku.",
+        "is_safe": false
+      },
+      "C": {
+        "title": "Ancaman Belum Ditangani",
+        "impact": "Pesan dihapus tanpa pelaporan sehingga pengguna lain masih berisiko terdampak.",
+        "is_safe": false
+      }
+    },
+    "learning": {
+      "mistakes_to_learn": "Memercayai instruksi digital tanpa memeriksa sumber dan dampaknya pada fungsi ruangan.",
+      "key_rules": [
+        "Verifikasi instruksi melalui kanal resmi yang sudah dikenal.",
+        "Jangan bagikan kredensial, data pribadi, atau PIN melalui tautan dari pesan.",
+        "Simpan bukti dan laporkan insiden kepada penanggung jawab ruangan."
+      ]
+    },
+    "bkt_enabled": true,
+    "skill_mapping": {
+      "E1": [
+        "sender_verification"
+      ],
+      "E3": [
+        "url_verification"
+      ]
+    },
+    "skills_tested": [
+      "sender_verification",
+      "url_verification",
+      "safe_decision"
+    ]
+  },
+  {
+    "case_id": "Q09",
+    "title": "Penipuan QR Donasi",
+    "location": "mosque",
+    "location_name": "Masjid",
+    "status": "active",
+    "character": {
+      "name": "Pengurus Masjid",
+      "role": "Pengurus Masjid",
+      "dialogue": "QR donasi ditempeli kode pengganti sehingga pembayaran masuk ke rekening yang salah. Apa langkah aman yang harus dilakukan?"
+    },
+    "artifact_type": "email",
+    "sender": "Layanan Donasi <qr@donasi-masjid.invalid>",
+    "sender_note": "(Domain donasi-masjid.invalid tidak terverifikasi sebagai kanal resmi)",
+    "subject": "Penipuan QR Donasi",
+    "message": "Halo Pengurus Masjid,\n\nQR donasi digital perlu validasi. Pindai dan masukkan PIN untuk memastikan dana tercatat.\n\nhttp://donasi-masjid.invalid/verify\n\nJangan balas pesan ini.",
+    "model_input": "Penipuan QR Donasi. QR donasi ditempeli kode pengganti sehingga pembayaran masuk ke rekening yang salah. Pesan dari Layanan Donasi <qr@donasi-masjid.invalid> menyertakan http://donasi-masjid.invalid/verify.",
+    "evidence_options": [
+      {
+        "id": "E1",
+        "label": "Alamat/domain pengirim tidak sesuai kanal resmi",
+        "detail": "Pengirim memakai domain donasi-masjid.invalid, bukan domain resmi institusi."
+      },
+      {
+        "id": "E2",
+        "label": "Permintaan data sensitif atau tindakan berisiko",
+        "detail": "Pesan meminta kredensial, data pribadi, pembayaran, atau menjalankan tindakan berbahaya."
+      },
+      {
+        "id": "E3",
+        "label": "Tautan/akses meminta kredensial melalui sumber tak terverifikasi",
+        "detail": "Tautan menggunakan domain yang tidak terverifikasi."
+      },
+      {
+        "id": "E4",
+        "label": "Tekanan/indikator teknis yang tidak wajar",
+        "detail": "Pesan menciptakan tekanan atau menunjukkan anomali akses yang harus dikonfirmasi."
+      },
+      {
+        "id": "E5",
+        "label": "Teknik manipulasi psikologis (urgency, ancaman, atau authority)",
+        "detail": "Pesan menggunakan tekanan waktu, ancaman konsekuensi, atau klaim otoritas untuk memaksa keputusan cepat."
+      }
+    ],
+    "evidence_key": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "action_options": [
+      {
+        "id": "A",
+        "label": "Bandingkan nama penerima sebelum membayar, tutup QR palsu, dan verifikasi mutasi rekening.",
+        "description": "Simpan bukti, hentikan interaksi berisiko, lalu konfirmasi melalui petugas atau kanal resmi."
+      },
+      {
+        "id": "B",
+        "label": "Ikuti instruksi dan buka tautan",
+        "description": "Lakukan instruksi segera agar masalah cepat selesai."
+      },
+      {
+        "id": "C",
+        "label": "Hapus pesan tanpa melapor",
+        "description": "Hapus pesan dan lanjutkan aktivitas seperti biasa."
+      }
+    ],
+    "action_key": "A",
+    "reasoning_rubric": [
+      "Mengidentifikasi sumber atau domain yang tidak resmi",
+      "Menjelaskan risiko terhadap data, perangkat, jaringan, atau transaksi ruangan",
+      "Memilih verifikasi dan pelaporan melalui kanal resmi"
+    ],
+    "consequence": {
+      "A": {
+        "title": "Insiden Ditangani dengan Aman",
+        "impact": "Bukti disimpan dan insiden diteruskan ke penanggung jawab resmi sebelum dampak meluas.",
+        "is_safe": true
+      },
+      "B": {
+        "title": "Risiko Keamanan Terjadi",
+        "impact": "Akun, data, perangkat, transaksi, atau jaringan ruangan berisiko diambil alih pelaku.",
+        "is_safe": false
+      },
+      "C": {
+        "title": "Ancaman Belum Ditangani",
+        "impact": "Pesan dihapus tanpa pelaporan sehingga pengguna lain masih berisiko terdampak.",
+        "is_safe": false
+      }
+    },
+    "learning": {
+      "mistakes_to_learn": "Memercayai instruksi digital tanpa memeriksa sumber dan dampaknya pada fungsi ruangan.",
+      "key_rules": [
+        "Verifikasi instruksi melalui kanal resmi yang sudah dikenal.",
+        "Jangan bagikan kredensial, data pribadi, atau PIN melalui tautan dari pesan.",
+        "Simpan bukti dan laporkan insiden kepada penanggung jawab ruangan."
+      ]
+    },
+    "bkt_enabled": true,
+    "skill_mapping": {
+      "E1": [
+        "sender_verification"
+      ],
+      "E3": [
+        "url_verification"
+      ]
+    },
+    "skills_tested": [
+      "sender_verification",
+      "url_verification",
+      "safe_decision"
+    ]
+  },
+  {
+    "case_id": "Q10",
+    "title": "Penipuan Pembayaran QRIS",
+    "location": "canteen",
+    "location_name": "Kantin",
+    "status": "active",
+    "character": {
+      "name": "Kasir Kantin",
+      "role": "Kasir Kantin",
+      "dialogue": "Pembayaran QRIS siswa masuk ke penerima yang berbeda dari nama gerai kantin. Apa langkah aman yang harus dilakukan?"
+    },
+    "artifact_type": "email",
+    "sender": "Bantuan QRIS <help@qris-merchant-check.invalid>",
+    "sender_note": "(Domain qris-merchant-check.invalid tidak terverifikasi sebagai kanal resmi)",
+    "subject": "Penipuan Pembayaran QRIS",
+    "message": "Halo Kasir Kantin,\n\nTransaksi gagal. Pindai ulang kode ini dan masukkan PIN untuk mengembalikan saldo.\n\nhttp://qris-merchant-check.invalid/refund\n\nJangan balas pesan ini.",
+    "model_input": "Penipuan Pembayaran QRIS. Pembayaran QRIS siswa masuk ke penerima yang berbeda dari nama gerai kantin. Pesan dari Bantuan QRIS <help@qris-merchant-check.invalid> menyertakan http://qris-merchant-check.invalid/refund.",
+    "evidence_options": [
+      {
+        "id": "E1",
+        "label": "Alamat/domain pengirim tidak sesuai kanal resmi",
+        "detail": "Pengirim memakai domain qris-merchant-check.invalid, bukan domain resmi institusi."
+      },
+      {
+        "id": "E2",
+        "label": "Permintaan data sensitif atau tindakan berisiko",
+        "detail": "Pesan meminta kredensial, data pribadi, pembayaran, atau menjalankan tindakan berbahaya."
+      },
+      {
+        "id": "E3",
+        "label": "Tautan/akses meminta kredensial melalui sumber tak terverifikasi",
+        "detail": "Tautan menggunakan domain yang tidak terverifikasi."
+      },
+      {
+        "id": "E4",
+        "label": "Tekanan/indikator teknis yang tidak wajar",
+        "detail": "Pesan menciptakan tekanan atau menunjukkan anomali akses yang harus dikonfirmasi."
+      },
+      {
+        "id": "E5",
+        "label": "Teknik manipulasi psikologis (urgency, ancaman, atau authority)",
+        "detail": "Pesan menggunakan tekanan waktu, ancaman konsekuensi, atau klaim otoritas untuk memaksa keputusan cepat."
+      }
+    ],
+    "evidence_key": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "action_options": [
+      {
+        "id": "A",
+        "label": "Cek nama merchant di aplikasi resmi, jangan pernah berikan PIN, dan laporkan ke kasir/bank.",
+        "description": "Simpan bukti, hentikan interaksi berisiko, lalu konfirmasi melalui petugas atau kanal resmi."
+      },
+      {
+        "id": "B",
+        "label": "Ikuti instruksi dan buka tautan",
+        "description": "Lakukan instruksi segera agar masalah cepat selesai."
+      },
+      {
+        "id": "C",
+        "label": "Hapus pesan tanpa melapor",
+        "description": "Hapus pesan dan lanjutkan aktivitas seperti biasa."
+      }
+    ],
+    "action_key": "A",
+    "reasoning_rubric": [
+      "Mengidentifikasi sumber atau domain yang tidak resmi",
+      "Menjelaskan risiko terhadap data, perangkat, jaringan, atau transaksi ruangan",
+      "Memilih verifikasi dan pelaporan melalui kanal resmi"
+    ],
+    "consequence": {
+      "A": {
+        "title": "Insiden Ditangani dengan Aman",
+        "impact": "Bukti disimpan dan insiden diteruskan ke penanggung jawab resmi sebelum dampak meluas.",
+        "is_safe": true
+      },
+      "B": {
+        "title": "Risiko Keamanan Terjadi",
+        "impact": "Akun, data, perangkat, transaksi, atau jaringan ruangan berisiko diambil alih pelaku.",
+        "is_safe": false
+      },
+      "C": {
+        "title": "Ancaman Belum Ditangani",
+        "impact": "Pesan dihapus tanpa pelaporan sehingga pengguna lain masih berisiko terdampak.",
+        "is_safe": false
+      }
+    },
+    "learning": {
+      "mistakes_to_learn": "Memercayai instruksi digital tanpa memeriksa sumber dan dampaknya pada fungsi ruangan.",
+      "key_rules": [
+        "Verifikasi instruksi melalui kanal resmi yang sudah dikenal.",
+        "Jangan bagikan kredensial, data pribadi, atau PIN melalui tautan dari pesan.",
+        "Simpan bukti dan laporkan insiden kepada penanggung jawab ruangan."
+      ]
+    },
+    "bkt_enabled": true,
+    "skill_mapping": {
+      "E1": [
+        "sender_verification"
+      ],
+      "E3": [
+        "url_verification"
+      ]
+    },
+    "skills_tested": [
+      "sender_verification",
+      "url_verification",
+      "safe_decision"
+    ]
+  },
+  {
+    "case_id": "Q11",
+    "title": "Pembajakan Wi-Fi Acara",
+    "location": "multipurpose",
+    "location_name": "Ruang Serbaguna",
+    "status": "active",
+    "character": {
+      "name": "Panitia Acara",
+      "role": "Panitia Ruang Serbaguna",
+      "dialogue": "Jaringan acara tiruan dibuat pihak luar untuk menangkap data pengguna yang terhubung. Apa langkah aman yang harus dilakukan?"
+    },
+    "artifact_type": "email",
+    "sender": "Tim Jaringan Acara <wifi@event-wifi-login.invalid>",
+    "sender_note": "(Domain event-wifi-login.invalid tidak terverifikasi sebagai kanal resmi)",
+    "subject": "Pembajakan Wi-Fi Acara",
+    "message": "Halo Panitia Acara,\n\nWi-Fi acara mengalami gangguan. Sambungkan ke jaringan EVENT-STAFF dan masuk dengan akun sekolah untuk melanjutkan.\n\nhttp://event-wifi-login.invalid/signin\n\nJangan balas pesan ini.",
+    "model_input": "Pembajakan Wi-Fi Acara. Jaringan acara tiruan dibuat pihak luar untuk menangkap data pengguna yang terhubung. Pesan dari Tim Jaringan Acara <wifi@event-wifi-login.invalid> menyertakan http://event-wifi-login.invalid/signin.",
+    "evidence_options": [
+      {
+        "id": "E1",
+        "label": "Alamat/domain pengirim tidak sesuai kanal resmi",
+        "detail": "Pengirim memakai domain event-wifi-login.invalid, bukan domain resmi institusi."
+      },
+      {
+        "id": "E2",
+        "label": "Permintaan data sensitif atau tindakan berisiko",
+        "detail": "Pesan meminta kredensial, data pribadi, pembayaran, atau menjalankan tindakan berbahaya."
+      },
+      {
+        "id": "E3",
+        "label": "Tautan/akses meminta kredensial melalui sumber tak terverifikasi",
+        "detail": "Tautan menggunakan domain yang tidak terverifikasi."
+      },
+      {
+        "id": "E4",
+        "label": "Tekanan/indikator teknis yang tidak wajar",
+        "detail": "Pesan menciptakan tekanan atau menunjukkan anomali akses yang harus dikonfirmasi."
+      },
+      {
+        "id": "E5",
+        "label": "Teknik manipulasi psikologis (urgency, ancaman, atau authority)",
+        "detail": "Pesan menggunakan tekanan waktu, ancaman konsekuensi, atau klaim otoritas untuk memaksa keputusan cepat."
+      }
+    ],
+    "evidence_key": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "action_options": [
+      {
+        "id": "A",
+        "label": "Pastikan SSID dan portal dari panitia resmi; jangan masukkan kredensial di portal tak dikenal.",
+        "description": "Simpan bukti, hentikan interaksi berisiko, lalu konfirmasi melalui petugas atau kanal resmi."
+      },
+      {
+        "id": "B",
+        "label": "Ikuti instruksi dan buka tautan",
+        "description": "Lakukan instruksi segera agar masalah cepat selesai."
+      },
+      {
+        "id": "C",
+        "label": "Hapus pesan tanpa melapor",
+        "description": "Hapus pesan dan lanjutkan aktivitas seperti biasa."
+      }
+    ],
+    "action_key": "A",
+    "reasoning_rubric": [
+      "Mengidentifikasi sumber atau domain yang tidak resmi",
+      "Menjelaskan risiko terhadap data, perangkat, jaringan, atau transaksi ruangan",
+      "Memilih verifikasi dan pelaporan melalui kanal resmi"
+    ],
+    "consequence": {
+      "A": {
+        "title": "Insiden Ditangani dengan Aman",
+        "impact": "Bukti disimpan dan insiden diteruskan ke penanggung jawab resmi sebelum dampak meluas.",
+        "is_safe": true
+      },
+      "B": {
+        "title": "Risiko Keamanan Terjadi",
+        "impact": "Akun, data, perangkat, transaksi, atau jaringan ruangan berisiko diambil alih pelaku.",
+        "is_safe": false
+      },
+      "C": {
+        "title": "Ancaman Belum Ditangani",
+        "impact": "Pesan dihapus tanpa pelaporan sehingga pengguna lain masih berisiko terdampak.",
+        "is_safe": false
+      }
+    },
+    "learning": {
+      "mistakes_to_learn": "Memercayai instruksi digital tanpa memeriksa sumber dan dampaknya pada fungsi ruangan.",
+      "key_rules": [
+        "Verifikasi instruksi melalui kanal resmi yang sudah dikenal.",
+        "Jangan bagikan kredensial, data pribadi, atau PIN melalui tautan dari pesan.",
+        "Simpan bukti dan laporkan insiden kepada penanggung jawab ruangan."
+      ]
+    },
+    "bkt_enabled": true,
+    "skill_mapping": {
+      "E1": [
+        "sender_verification"
+      ],
+      "E3": [
+        "url_verification"
+      ]
+    },
+    "skills_tested": [
+      "sender_verification",
+      "url_verification",
+      "safe_decision"
+    ]
+  }
+]
